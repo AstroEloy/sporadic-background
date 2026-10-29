@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sporadic-bg"
+version = "1.0.0"
+description = "Synthetic sporadic meteoroid background: Earth-crossing by construction, without copying the catalogue"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "E. Peña-Asensio" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+sporadic = "sporadic_bg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
