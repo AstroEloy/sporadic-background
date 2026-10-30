@@ -112,12 +112,13 @@ def fig_law(D):
         axes[1, k].set_xlabel("orbits in the band, $N$")
         if k:
             axes[1, k].tick_params(labelleft=False)
-    axes[0, 0].set_ylabel(r"$D^*_\mathrm{SH}$ (5 % of nearest neighbours)")
-    axes[1, 0].set_ylabel("generator / observed $-$ 1 (%)")
+    axes[0, 0].set_ylabel(r"$D^*_\mathrm{SH}$")
+    axes[1, 0].set_ylabel("gen./obs. $-$ 1 (%)")
+    fig.align_ylabels(axes[:, 0])
     h, l = axes[0, 0].get_legend_handles_labels()
-    axes[0, 2].legend([(h[2 * j], h[2 * j + 1]) for j in range(len(CATS))], [c[1] for c in CATS],
-                      loc="upper right", fontsize=7.5, handlelength=2.2,
-                      title="markers: observed; lines: generator", title_fontsize=7)
+    fig.legend([(h[2 * j], h[2 * j + 1]) for j in range(len(CATS))], [c[1] for c in CATS],
+               loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=7.5, handlelength=2.2,
+               columnspacing=1.6, title="markers: observed; lines: generator", title_fontsize=7)
     fig.savefig(os.path.join(OUT, "fig_dstar_law.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "fig_dstar_law.png"), dpi=200, bbox_inches="tight")
 
@@ -132,9 +133,13 @@ def fig_funcs(D):
             if r == 0:
                 ax.set_title(blab, fontsize=8.5)
             if k == 0:
-                ax.set_ylabel("%s: gen./obs. $-$ 1 (%%)" % flab)
+                ax.set_ylabel(flab, fontsize=9.5)
         axes[-1, 1].set_xlabel("orbits in the band, $N$")
-    axes[0, 2].legend(loc="upper right", fontsize=7, ncol=2, handlelength=1.6, columnspacing=0.8)
+    fig.align_ylabels(axes[:, 0])
+    fig.supylabel("generator / observed $-$ 1 (%)", x=0.035, fontsize=8.5)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, 0.065), ncol=4, fontsize=7.5,
+               handlelength=1.8, columnspacing=1.6)
     fig.savefig(os.path.join(OUT, "fig_dstar_funcs.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "fig_dstar_funcs.png"), dpi=200, bbox_inches="tight")
 
