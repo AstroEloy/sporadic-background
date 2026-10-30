@@ -168,4 +168,4 @@ Peña-Asensio, E., *A synthetic sporadic meteoroid background*, A&A
 
 ## License
 
-To be decided.
+MIT; see [LICENSE](LICENSE).
