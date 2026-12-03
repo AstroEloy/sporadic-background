@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and the archived version of the code."
+title: "sporadic-background: a synthetic sporadic meteoroid background generator"
+version: "3.2.0"
+license: MIT
+repository-code: "https://github.com/AstroEloy/sporadic-background"
+authors:
+  - family-names: "Peña-Asensio"
+    given-names: "Eloy"
+    affiliation: "Universitat d'Alacant"
+keywords:
+  - meteors
+  - meteoroids
+  - sporadic background
+  - orbital similarity
+  - kernel density estimation
+preferred-citation:
+  type: article
+  title: "A synthetic sporadic meteoroid background for estimating the probability of chance orbital similarity"
+  authors:
+    - family-names: "Peña-Asensio"
+      given-names: "Eloy"
+  journal: "Astronomy & Astrophysics"
+  year: 2026
+  notes: "Submitted; full reference and DOI to be added on publication."

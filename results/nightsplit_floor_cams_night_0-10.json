@@ -1,0 +1,72 @@
+[
+ {
+  "tag": "night cams night k0",
+  "n_ref": 15035,
+  "n_real": 15035,
+  "real_memorisation": 0.945043541382665,
+  "real_close": 0.06145660126371799
+ },
+ {
+  "tag": "night cams night k1",
+  "n_ref": 14813,
+  "n_real": 14813,
+  "real_memorisation": 0.959111051165703,
+  "real_close": 0.05596435563356511
+ },
+ {
+  "tag": "night cams night k2",
+  "n_ref": 14575,
+  "n_real": 14576,
+  "real_memorisation": 0.9747459921374826,
+  "real_close": 0.05262074643249177
+ },
+ {
+  "tag": "night cams night k3",
+  "n_ref": 14305,
+  "n_real": 14305,
+  "real_memorisation": 0.9720966043371022,
+  "real_close": 0.06088780146801818
+ },
+ {
+  "tag": "night cams night k4",
+  "n_ref": 13964,
+  "n_real": 13964,
+  "real_memorisation": 0.9660084460593874,
+  "real_close": 0.05793468920080206
+ },
+ {
+  "tag": "night cams night k5",
+  "n_ref": 14459,
+  "n_real": 14459,
+  "real_memorisation": 0.9950004349396131,
+  "real_close": 0.05712704889688083
+ },
+ {
+  "tag": "night cams night k6",
+  "n_ref": 15028,
+  "n_real": 15028,
+  "real_memorisation": 0.9815502123570751,
+  "real_close": 0.05662762842693639
+ },
+ {
+  "tag": "night cams night k7",
+  "n_ref": 14343,
+  "n_real": 14343,
+  "real_memorisation": 0.994852823211201,
+  "real_close": 0.05521857352018406
+ },
+ {
+  "tag": "night cams night k8",
+  "n_ref": 14927,
+  "n_real": 14928,
+  "real_memorisation": 0.9736433269136051,
+  "real_close": 0.05961950696677385
+ },
+ {
+  "tag": "night cams night k9",
+  "n_ref": 14363,
+  "n_real": 14363,
+  "real_memorisation": 0.9793732487346956,
+  "real_close": 0.055350553505535055
+ }
+]

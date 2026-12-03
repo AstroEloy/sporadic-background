@@ -1,0 +1,324 @@
+=== power
+
+cams: straw men (mean over splits); fixed-threshold verdict; calibrated |z| > 3 against 0 real-vs-real
+  generator              mem 0.924 close  6.9% q1 0.86 chi2 1.10 2D 1.16 C2ST 0.535 D*N -1 -3 -4 | fixed: -            | z>3: (no null)
+  no-raking              mem 0.936 close  6.9% q1 0.88 chi2 1.09 2D 1.13 C2ST 0.540 D*N +2 -0 -4 | fixed: -            | z>3: (no null)
+  width x0.4             mem 0.617 close 23.8% q1 0.46 chi2 1.10 2D 1.22 C2ST 0.551 D*N -27 -40 -37 | fixed: C2,C4        | z>3: (no null)
+  width x0.67            mem 0.820 close 11.2% q1 0.66 chi2 1.10 2D 1.17 C2ST 0.545 D*N -10 -16 -17 | fixed: C2,C4        | z>3: (no null)
+  width x1.5             mem 0.996 close  4.9% q1 0.97 chi2 1.14 2D 1.16 C2ST 0.550 D*N +6 +9 +1 | fixed: C4           | z>3: (no null)
+  width x2.5             mem 1.056 close  4.0% q1 1.10 chi2 1.19 2D 1.19 C2ST 0.580 D*N +16 +17 +7 | fixed: C4           | z>3: (no null)
+  copies 0.1 + x1.5      mem 0.926 close 14.5% q1 0.00 chi2 1.11 2D 1.24 C2ST 0.539 D*N +7 +9 +1 | fixed: C3           | z>3: (no null)
+  copies 0.2 + x1.5      mem 0.843 close 24.0% q1 0.00 chi2 1.07 2D 1.15 C2ST 0.523 D*N +5 +8 -1 | fixed: C2,C3        | z>3: (no null)
+  copies 0.3 + x1.5      mem 0.734 close 33.5% q1 0.00 chi2 1.11 2D 1.20 C2ST 0.519 D*N +3 +6 -1 | fixed: C2,C3        | z>3: (no null)
+  product-elements       mem 2.085 close  0.4% q1 1.95 chi2 26.27 2D 4.37 C2ST 0.969 D*N +64 +111 +70 | fixed: C1b,C3,C4    | z>3: (no null)
+  product-geocentric     mem 1.183 close  2.6% q1 1.22 chi2 1.46 2D 2.01 C2ST 0.683 D*N +25 +16 +13 | fixed: C1b,C3,C4    | z>3: (no null)
+  sol-perm+raking        mem 1.038 close  5.6% q1 0.72 chi2 1.21 2D 1.26 C2ST 0.583 D*N -0 +0 -2 | fixed: C1b,C3       | z>3: (no null)
+
+gmn2023: straw men (mean over splits); fixed-threshold verdict; calibrated |z| > 3 against 20 real-vs-real
+  generator              mem 0.928 close  7.2% q1 0.88 chi2 1.10 2D 1.11 C2ST 0.523 D*N +0 +1 +4 | fixed: -            | z>3: memorisation,close,chi2,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50
+  no-raking              mem 0.937 close  6.8% q1 0.90 chi2 1.10 2D 1.07 C2ST 0.528 D*N +3 +3 +8 | fixed: -            | z>3: memorisation,close,chi2,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar_n i>90,ks inva
+  width x0.4             mem 0.593 close 23.6% q1 0.48 chi2 1.06 2D 1.09 C2ST 0.528 D*N -32 -38 -33 | fixed: C2,C4        | z>3: memorisation,close,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90
+  width x0.67            mem 0.804 close 12.3% q1 0.68 chi2 1.05 2D 1.16 C2ST 0.525 D*N -16 -13 -8 | fixed: C2,C4        | z>3: memorisation,close,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90
+  width x1.5             mem 1.015 close  4.6% q1 1.09 chi2 1.11 2D 1.05 C2ST 0.539 D*N +12 +13 +14 | fixed: C4           | z>3: memorisation,close,chi2,c2st,nodes,mem_q1,mem_q5,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90
+  width x2.5             mem 1.096 close  3.0% q1 1.24 chi2 1.21 2D 1.14 C2ST 0.568 D*N +22 +24 +17 | fixed: C4           | z>3: memorisation,close,chi2,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90
+  copies 0.1 + x1.5      mem 0.927 close 14.1% q1 0.00 chi2 1.13 2D 1.11 C2ST 0.526 D*N +10 +10 +11 | fixed: C3,C4        | z>3: memorisation,close,chi2,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90
+  copies 0.2 + x1.5      mem 0.832 close 23.6% q1 0.00 chi2 1.11 2D 1.25 C2ST 0.520 D*N +10 +11 +9 | fixed: C2,C3,C4     | z>3: memorisation,close,chi2,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90
+  copies 0.3 + x1.5      mem 0.713 close 33.1% q1 0.00 chi2 1.08 2D 1.14 C2ST 0.520 D*N +6 +7 +11 | fixed: C2,C3,C4     | z>3: memorisation,close,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i>90,dstar_n i>90
+  product-elements       mem 2.126 close  0.2% q1 2.42 chi2 28.83 2D 4.04 C2ST 0.969 D*N +88 +123 +88 | fixed: C1b,C3,C4    | z>3: memorisation,close,chi2,twod_max,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90,ks inva
+  product-geocentric     mem 1.264 close  1.7% q1 1.48 chi2 1.69 2D 2.43 C2ST 0.702 D*N +42 +25 +29 | fixed: C1b,C4       | z>3: memorisation,close,chi2,twod_max,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30,dstar_n 30<i<90,dstar_n i>90,ks e,ks vg,ks inva
+  sol-perm+raking        mem 1.059 close  4.6% q1 0.84 chi2 1.20 2D 1.14 C2ST 0.573 D*N +9 +4 +6 | fixed: C4           | z>3: memorisation,close,chi2,c2st,nodes,mem_q1,mem_q5,mem_q10,mem_q50,dstar4000 i<30,dstar4000 30<i<90,dstar4000 i>90,dstar_n i<30
+=== frontier
+
+cams frontier (mean over 3 splits)
+  element-kde      0.5 | mem 0.618 close 19.0% | chi2 1.94 2D 1.97 | worst marginal C1a' 100% | D*4000 -5.8 -37.9 -28.8 | D*N -7.8 -39.3 -34.8
+  element-kde        1 | mem 0.930 close  5.3% | chi2 4.54 2D 3.32 | worst marginal C1a' 100% | D*4000 +19.4 -0.4 +2.1 | D*N +22.4 -0.4 +1.3
+  element-kde        2 | mem 1.233 close  1.8% | chi2 10.20 2D 5.76 | worst marginal C1a' 100% | D*4000 +43.1 +30.1 +23.0 | D*N +47.5 +29.8 +26.3
+  generator          0 | mem 0.931 close  6.9% | chi2 1.11 2D 1.22 | worst marginal C1a'  33% | D*4000 +1.4 -0.8 -3.1 | D*N +1.8 -1.7 -4.1
+  generator       0.85 | mem 0.931 close  6.9% | chi2 1.11 2D 1.22 | worst marginal C1a'  33% | D*4000 +1.4 -0.8 -3.1 | D*N +1.8 -1.7 -4.1
+  generator        0.9 | mem 0.931 close  6.9% | chi2 1.11 2D 1.22 | worst marginal C1a'  33% | D*4000 +1.4 -0.8 -3.1 | D*N +1.8 -1.7 -4.1
+  generator       0.95 | mem 0.967 close  6.0% | chi2 1.13 2D 1.24 | worst marginal C1a'   0% | D*4000 +2.3 +2.0 -0.7 | D*N +3.0 +1.5 -1.9
+  generator          1 | mem 1.005 close  4.9% | chi2 1.12 2D 1.21 | worst marginal C1a'   0% | D*4000 +4.2 +9.6 -0.4 | D*N +4.7 +7.3 +0.7
+  generator a=0    0.9 | mem 0.956 close  5.2% | chi2 1.12 2D 1.32 | worst marginal C1a'   0% | D*4000 +7.0 +5.8 -2.1 | D*N +9.7 +4.7 -3.5
+  seed-based         1 | mem 0.266 close 69.0% | chi2 1.04 2D 1.13 | worst marginal C1a'   0% | D*4000 +0.6 +2.3 -0.7 | D*N +1.4 +2.3 +1.3
+  seed-based         2 | mem 0.493 close 40.2% | chi2 1.03 2D 1.11 | worst marginal C1a'   0% | D*4000 +2.3 +5.5 +2.6 | D*N +2.4 +5.8 +3.7
+  seed-based         3 | mem 0.648 close 27.8% | chi2 1.04 2D 1.09 | worst marginal C1a'   0% | D*4000 +3.9 +5.0 +1.2 | D*N +4.0 +6.8 +3.9
+  seed-based         5 | mem 0.813 close 16.7% | chi2 1.09 2D 1.13 | worst marginal C1a'   0% | D*4000 +6.8 +6.7 +2.7 | D*N +6.4 +7.5 +4.4
+  shober          0.35 | mem 0.628 close 20.2% | chi2 1.18 2D 1.57 | worst marginal C1a' 100% | D*4000 -13.8 -26.0 -26.8 | D*N -17.2 -26.1 -32.1
+  shober           0.5 | mem 0.776 close 10.9% | chi2 1.26 2D 2.06 | worst marginal C1a' 100% | D*4000 -0.4 -8.2 -12.5 | D*N -0.2 -8.7 -14.0
+  shober           0.7 | mem 0.901 close  6.4% | chi2 1.40 2D 2.67 | worst marginal C1a' 100% | D*4000 +9.7 +4.9 -3.0 | D*N +11.3 +4.0 -1.5
+  shober             1 | mem 1.017 close  4.1% | chi2 1.91 2D 3.47 | worst marginal C1a' 100% | D*4000 +17.7 +16.3 +3.6 | D*N +17.3 +17.8 +6.8
+  shober           1.5 | mem 1.130 close  2.9% | chi2 3.16 2D 5.09 | worst marginal C1a' 100% | D*4000 +21.6 +29.7 +14.3 | D*N +22.7 +29.5 +14.9
+  common rule (smallest scale with memorisation >= 0.90):
+    seed-based   no scale reaches 0.90
+    element-kde  scale 1: D*N bias +22.4% -0.4% +1.3%
+    shober       scale 0.7: D*N bias +11.3% +4.0% -1.5%
+
+gmn2023 frontier (mean over 3 splits)
+  element-kde      0.5 | mem 0.495 close 25.5% | chi2 1.84 2D 1.57 | worst marginal C1a' 100% | D*4000 -13.7 -36.6 -37.3 | D*N -17.7 -37.5 -40.7
+  element-kde        1 | mem 0.811 close  5.7% | chi2 4.32 2D 2.48 | worst marginal C1a' 100% | D*4000 +18.9 +3.7 +0.3 | D*N +23.1 +4.4 +0.4
+  element-kde        2 | mem 1.139 close  1.7% | chi2 10.29 2D 3.83 | worst marginal C1a' 100% | D*4000 +50.5 +36.1 +27.9 | D*N +56.0 +37.3 +33.5
+  generator          0 | mem 0.894 close  8.3% | chi2 1.07 2D 1.10 | worst marginal C1a'  33% | D*4000 -1.3 +1.5 +1.8 | D*N -1.4 -0.7 -0.9
+  generator       0.85 | mem 0.894 close  8.3% | chi2 1.07 2D 1.10 | worst marginal C1a'  33% | D*4000 -1.3 +1.5 +1.8 | D*N -1.4 -0.7 -0.9
+  generator        0.9 | mem 0.929 close  7.2% | chi2 1.09 2D 1.26 | worst marginal C1a'  33% | D*4000 +4.7 +1.7 +6.7 | D*N +1.7 +0.8 +5.0
+  generator       0.95 | mem 0.973 close  5.8% | chi2 1.08 2D 1.08 | worst marginal C1a'  33% | D*4000 +7.3 +6.4 +8.2 | D*N +6.6 +6.4 +8.2
+  generator          1 | mem 1.018 close  4.6% | chi2 1.13 2D 1.22 | worst marginal C1a'  33% | D*4000 +11.0 +14.4 +11.7 | D*N +11.1 +12.7 +13.2
+  generator a=0    0.9 | mem 0.975 close  4.0% | chi2 1.09 2D 1.19 | worst marginal C1a'   0% | D*4000 +17.0 +9.9 +7.0 | D*N +21.0 +7.0 +6.4
+  seed-based         1 | mem 0.112 close 92.4% | chi2 1.00 2D 1.17 | worst marginal C1a'   0% | D*4000 +3.1 +2.7 +2.2 | D*N +1.4 +1.8 +2.1
+  seed-based         2 | mem 0.221 close 70.2% | chi2 1.01 2D 1.17 | worst marginal C1a'   0% | D*4000 +4.4 +4.0 +3.7 | D*N +3.5 +3.8 +4.4
+  seed-based         3 | mem 0.323 close 54.2% | chi2 1.00 2D 1.16 | worst marginal C1a'   0% | D*4000 +6.0 +4.4 +5.0 | D*N +5.9 +4.1 +6.2
+  seed-based         5 | mem 0.496 close 35.8% | chi2 1.02 2D 1.16 | worst marginal C1a'   0% | D*4000 +10.2 +6.5 +8.5 | D*N +10.2 +5.2 +10.9
+  shober          0.35 | mem 0.629 close 15.5% | chi2 1.17 2D 1.96 | worst marginal C1a' 100% | D*4000 -6.9 -19.1 -24.1 | D*N -11.3 -20.0 -24.9
+  shober           0.5 | mem 0.782 close  8.1% | chi2 1.25 2D 2.49 | worst marginal C1a' 100% | D*4000 +9.8 -2.3 -6.2 | D*N +7.4 -0.6 -7.2
+  shober           0.7 | mem 0.923 close  4.8% | chi2 1.52 2D 3.09 | worst marginal C1a' 100% | D*4000 +20.8 +13.9 +6.6 | D*N +22.5 +15.2 +5.3
+  shober             1 | mem 1.055 close  3.0% | chi2 2.14 2D 3.85 | worst marginal C1a' 100% | D*4000 +32.7 +26.6 +16.9 | D*N +34.7 +25.0 +19.2
+  shober           1.5 | mem 1.200 close  2.0% | chi2 3.55 2D 5.39 | worst marginal C1a' 100% | D*4000 +38.1 +37.2 +27.2 | D*N +40.1 +38.0 +29.6
+  common rule (smallest scale with memorisation >= 0.90):
+    seed-based   no scale reaches 0.90
+    element-kde  scale 2: D*N bias +56.0% +37.3% +33.5%
+    shober       scale 0.7: D*N bias +22.5% +15.2% +5.3%
+=== injection
+
+injection_cams.json: injected streams, power at p < 0.001, plain null / leave-group-out (with the upper-bound null)
+  M= 10  sd 0.5:  20%/ 60% ( 20%/ 60%)  sd 1.0:  40%/ 60% ( 40%/ 60%)  sd 2.0:  20%/ 40% ( 20%/ 40%)  sd 3.0:   0%/ 20% (  0%/ 20%)
+  M= 20  sd 0.5:  60%/100% ( 60%/100%)  sd 1.0:  60%/100% ( 20%/100%)  sd 2.0:  20%/ 80% ( 20%/ 80%)  sd 3.0:   0%/ 60% (  0%/ 20%)
+  M= 40  sd 0.5: 100%/100% (100%/100%)  sd 1.0:  80%/100% ( 60%/100%)  sd 2.0:  20%/100% (  0%/100%)  sd 3.0:   0%/100% (  0%/ 80%)
+  M= 80  sd 0.5: 100%/100% (100%/100%)  sd 1.0: 100%/100% (100%/100%)  sd 2.0:  60%/100% ( 40%/100%)  sd 3.0:   0%/100% (  0%/100%)
+
+injection_gmn2023.json: injected streams, power at p < 0.001, plain null / leave-group-out (with the upper-bound null)
+  M= 10  sd 0.5:  60%/100% ( 20%/ 80%)  sd 1.0:  60%/ 80% ( 40%/ 80%)  sd 2.0:  40%/ 80% (  0%/ 60%)  sd 3.0:   0%/ 20% (  0%/  0%)
+  M= 20  sd 0.5:  80%/100% ( 80%/100%)  sd 1.0:  80%/100% ( 40%/100%)  sd 2.0:  40%/100% (  0%/100%)  sd 3.0:   0%/ 40% (  0%/ 40%)
+  M= 40  sd 0.5: 100%/100% (100%/100%)  sd 1.0: 100%/100% (100%/100%)  sd 2.0:  40%/100% ( 20%/100%)  sd 3.0:  20%/100% (  0%/100%)
+  M= 80  sd 0.5: 100%/100% (100%/100%)  sd 1.0: 100%/100% (100%/100%)  sd 2.0:  60%/100% ( 20%/100%)  sd 3.0:  20%/100% ( 20%/100%)
+
+random_groups_cams.json: random groups (no stream), false-positive rate at p < 0.05 / 0.001 (upper-bound null in brackets)
+  M= 10  plain    0% /  0.0% (   0% /  0.0%)   leave-group-out   60% /  6.7% (  33% /  0.0%)   (n=30)
+  M= 20  plain    0% /  0.0% (   0% /  0.0%)   leave-group-out   80% / 50.0% (  60% / 36.7%)   (n=30)
+  M= 40  plain    3% /  0.0% (   0% /  0.0%)   leave-group-out  100% / 70.0% (  93% / 56.7%)   (n=30)
+  M= 80  plain    0% /  0.0% (   0% /  0.0%)   leave-group-out  100% / 90.0% ( 100% / 90.0%)   (n=30)
+
+random_groups_gmn2023.json: random groups (no stream), false-positive rate at p < 0.05 / 0.001 (upper-bound null in brackets)
+  M= 10  plain   13% /  3.3% (   3% /  3.3%)   leave-group-out   67% / 23.3% (  53% / 10.0%)   (n=30)
+  M= 20  plain    7% /  3.3% (   3% /  0.0%)   leave-group-out   97% / 56.7% (  80% / 33.3%)   (n=30)
+  M= 40  plain    3% /  3.3% (   3% /  0.0%)   leave-group-out  100% / 83.3% ( 100% / 76.7%)   (n=30)
+  M= 80  plain    3% /  0.0% (   3% /  0.0%)   leave-group-out  100% / 96.7% ( 100% / 93.3%)   (n=30)
+
+showers_gmn2023.json: 340 GMN showers with 10-1000 members (twins removed); detected at p < 0.001: 268 (upper-bound null: 238)
+  IAU  319  n=  10  K=    9  null 0.4 (up 1.3)  p 5.0e-10  p_up 7.1e-06
+  IAU  618  n=  10  K=  412  null 386.4 (up 401.2)  p 1.0e-01  p_up 3.0e-01
+  IAU  720  n=  10  K=   10  null 1.2 (up 2.4)  p 5.8e-07  p_up 1.8e-04
+  IAU  871  n=  10  K=   48  null 36.4 (up 41.2)  p 3.7e-02  p_up 1.6e-01
+  IAU  887  n=  10  K=   17  null 4.8 (up 6.8)  p 1.2e-05  p_up 6.5e-04
+  IAU  152  n=  11  K=   18  null 5.6 (up 7.7)  p 2.4e-05  p_up 1.0e-03
+  IAU  324  n=  11  K=   12  null 1.0 (up 2.1)  p 8.3e-10  p_up 2.3e-06
+  IAU  545  n=  11  K=   19  null 10.4 (up 13.1)  p 1.1e-02  p_up 7.4e-02
+  IAU  734  n=  11  K=   31  null 11.8 (up 14.7)  p 2.4e-06  p_up 1.3e-04
+  IAU  793  n=  11  K=   16  null 6.0 (up 8.1)  p 5.1e-04  p_up 9.6e-03
+  IAU  867  n=  11  K=  732  null 725.8 (up 745.9)  p 4.1e-01  p_up 7.0e-01
+  IAU  882  n=  11  K=   16  null 5.2 (up 7.2)  p 1.1e-04  p_up 3.2e-03
+  IAU  691  n=  12  K=  332  null 311.4 (up 324.7)  p 1.3e-01  p_up 3.5e-01
+  IAU  702  n=  12  K=   35  null 20.8 (up 24.5)  p 2.8e-03  p_up 2.6e-02
+  IAU  840  n=  12  K=   14  null 1.8 (up 3.1)  p 8.1e-09  p_up 5.7e-06
+
+showers_gmn2024.json: 346 GMN showers with 10-1000 members (twins removed); detected at p < 0.001: 287 (upper-bound null: 256)
+  IAU  860  n=  10  K=   10  null 1.0 (up 2.1)  p 1.1e-07  p_up 7.0e-05
+  IAU 9005  n=  10  K=   20  null 9.0 (up 11.5)  p 1.1e-03  p_up 1.5e-02
+  IAU  152  n=  11  K=   14  null 1.6 (up 2.9)  p 1.9e-09  p_up 2.2e-06
+  IAU  686  n=  11  K=   12  null 1.4 (up 2.6)  p 3.3e-08  p_up 2.1e-05
+  IAU  252  n=  12  K=  205  null 208.0 (up 218.9)  p 5.9e-01  p_up 8.4e-01
+  IAU  687  n=  12  K=   15  null 1.6 (up 2.9)  p 2.0e-10  p_up 4.2e-07
+  IAU  815  n=  12  K=   14  null 3.2 (up 4.9)  p 7.0e-06  p_up 5.3e-04
+  IAU  877  n=  12  K=   75  null 55.8 (up 61.6)  p 8.2e-03  p_up 5.4e-02
+  IAU  925  n=  12  K=  110  null 97.0 (up 104.6)  p 1.0e-01  p_up 3.1e-01
+  IAU  878  n=  13  K=   17  null 6.4 (up 8.6)  p 3.6e-04  p_up 7.3e-03
+  IAU 1033  n=  13  K=   28  null 5.0 (up 7.0)  p 9.9e-13  p_up 1.7e-09
+  IAU  324  n=  14  K=   13  null 0.6 (up 1.6)  p 1.2e-13  p_up 1.1e-08
+  IAU  683  n=  14  K=   17  null 3.8 (up 5.6)  p 5.7e-07  p_up 7.4e-05
+  IAU  847  n=  14  K=   12  null 0.2 (up 0.9)  p 7.1e-18  p_up 4.6e-10
+  IAU  870  n=  14  K=   12  null 2.6 (up 4.1)  p 1.8e-05  p_up 1.2e-03
+=== nightsplit
+
+cams split by night (10 splits) | random splits of round 2 (20)
+  by night   memorisation 0.901 (min 0.880) close 8.1% | D*4000 +0.9 +2.6 -2.6 | D*N +2.3 +0.9 -3.4 | h_d 0.0800
+  random     memorisation 0.930 (min 0.913) close 7.0% | D*4000 +0.5 -0.4 -2.5 | D*N -0.2 -0.6 -4.3 | h_d 0.0800
+
+gmn2023 split by night (10 splits) | random splits of round 2 (20)
+  by night   memorisation 0.872 (min 0.846) close 9.4% | D*4000 +1.7 +4.9 +4.4 | D*N +2.1 +4.7 +4.8 | h_d 0.0717,0.0752,0.0790,0.0800
+  random     memorisation 0.924 (min 0.913) close 7.3% | D*4000 +2.2 +1.2 +4.9 | D*N +1.1 +1.4 +3.5 | h_d 0.0717,0.0752
+
+gmn2023 split by 10d (5 splits) | random splits of round 2 (20)
+  by 10d     memorisation 0.614 (min 0.566) close 22.8% | D*4000 +7.3 +4.6 +4.7 | D*N +5.9 +5.8 +5.8 | h_d 0.0650,0.0683
+  random     memorisation 0.924 (min 0.913) close 7.3% | D*4000 +2.2 +1.2 +4.9 | D*N +1.1 +1.4 +3.5 | h_d 0.0717,0.0752
+=== transfer
+
+Year to year: bias of D*(N) against the target year (model A | catalogue A)
+  gmn2023->gmn2024  C2ST model 0.697 catalogue 0.709
+    i<30     500:-3|-6 1000:-1|-8 2000:-1|-3 5000:-2|-3 10000:-1|-4 20000:-3|-4 50000:-3|-5
+    30<i<90  500:+24|+22 1000:+10|+6 2000:+3|-1 5000:+1|-3 10000:+5|+2 20000:+4|-1 50000:+3|-1
+    i>90     500:-1|+1 1000:+2|-8 2000:+3|-4 5000:-1|-5 10000:+3|-2 20000:+1|-3 50000:+2|-3
+  gmn2023->gmn2025  C2ST model 0.673 catalogue 0.688
+    i<30     500:-7|-10 1000:+8|+1 2000:+3|+0 5000:+1|+1 10000:-1|-5 20000:-2|-3 50000:-1|-3
+    30<i<90  500:+19|+16 1000:+0|-3 2000:+1|-3 5000:-1|-5 10000:+2|-0 20000:+5|-0 50000:+2|-2
+    i>90     500:+5|+6 1000:-4|-13 2000:+0|-7 5000:-2|-5 10000:-3|-7 20000:-2|-6 50000:-2|-8
+  gmn2024->gmn2023  C2ST model 0.700 catalogue 0.707
+    i<30     500:+10|+6 1000:+12|+8 2000:+11|+4 5000:+5|+3 10000:+10|+5 20000:+10|+4 50000:+10|+5
+    30<i<90  500:-2|-18 1000:+9|-6 2000:+4|+1 5000:+3|+3 10000:+7|-2 20000:+5|+1 50000:+5|+1
+    i>90     500:+5|-1 1000:+13|+8 2000:+13|+4 5000:+8|+5 10000:+5|+2 20000:+7|+3 50000:+7|+3
+  gmn2024->gmn2025  C2ST model 0.661 catalogue 0.669
+    i<30     500:-1|-5 1000:+13|+9 2000:+11|+4 5000:+6|+4 10000:+5|-0 20000:+7|+1 50000:+8|+2
+    30<i<90  500:+14|-5 1000:+6|-9 2000:+0|-2 5000:-2|-1 10000:+6|-3 20000:+5|+1 50000:+3|-1
+    i>90     500:+11|+5 1000:-1|-5 2000:+5|-3 5000:+2|-0 10000:-2|-6 20000:+1|-3 50000:-1|-5
+  gmn2025->gmn2023  C2ST model 0.670 catalogue 0.685
+    i<30     500:+4|+11 1000:+6|-1 2000:+2|-0 5000:+5|-1 10000:+10|+5 20000:+7|+3 50000:+9|+3
+    30<i<90  500:-3|-14 1000:+4|+3 2000:+6|+4 5000:+6|+5 10000:+6|+0 20000:+8|+0 50000:+8|+2
+    i>90     500:+6|-6 1000:+20|+14 2000:+14|+8 5000:+15|+6 10000:+10|+8 20000:+11|+7 50000:+12|+8
+  gmn2025->gmn2024  C2ST model 0.663 catalogue 0.671
+    i<30     500:-2|+5 1000:-2|-8 2000:-1|-3 5000:+3|-4 10000:+5|+0 20000:+3|-1 50000:+3|-2
+    30<i<90  500:+18|+5 1000:+11|+9 2000:+5|+2 5000:+3|+1 10000:+9|+3 20000:+7|-1 50000:+7|+1
+    i>90     500:+7|-5 1000:+10|+5 2000:+9|+3 5000:+9|+0 10000:+8|+6 20000:+8|+3 50000:+8|+5
+
+halves_cams.json (train 29014): synthetic / observed held-out - 1, and the laws
+  i<30     500:+7.8% 1000:-1.6% 2000:+5.2% 5000:-2.1% 10000:-0.7%
+           alpha obs 0.273 +- 0.007 (quad +0.000 +- 0.010) | syn 0.282 +- 0.005 | D0 obs 0.0343 syn 0.0345
+  30<i<90  500:-4.4% 1000:+2.4% 2000:+1.4% 5000:+0.5%
+           alpha obs 0.278 +- 0.010 (quad +0.021 +- 0.020) | syn 0.282 +- 0.007 | D0 obs 0.0508 syn 0.0507
+  i>90     500:+7.0% 1000:+4.7% 2000:-3.2% 5000:-2.8% 10000:-3.6%
+           alpha obs 0.246 +- 0.005 (quad -0.018 +- 0.006) | syn 0.278 +- 0.004 | D0 obs 0.0614 syn 0.0602
+
+halves_gmn2023.json (train 130423): synthetic / observed held-out - 1, and the laws
+  i<30     500:+14.6% 1000:-0.6% 2000:+4.8% 5000:+2.5% 10000:+1.4% 20000:+3.2% 50000:+2.1%
+           alpha obs 0.275 +- 0.003 (quad -0.002 +- 0.002) | syn 0.279 +- 0.003 | D0 obs 0.0300 syn 0.0309
+  30<i<90  500:-3.5% 1000:+10.7% 2000:+13.1% 5000:+3.8% 10000:+5.5% 20000:+3.6%
+           alpha obs 0.269 +- 0.004 (quad +0.003 +- 0.003) | syn 0.281 +- 0.002 | D0 obs 0.0490 syn 0.0515
+  i>90     500:+7.5% 1000:+5.8% 2000:+10.4% 5000:+2.8% 10000:+5.4% 20000:+3.4%
+           alpha obs 0.269 +- 0.005 (quad -0.005 +- 0.004) | syn 0.273 +- 0.002 | D0 obs 0.0558 syn 0.0583
+
+halves_gmn2024.json (train 203841): synthetic / observed held-out - 1, and the laws
+  i<30     500:+7.2% 1000:+2.7% 2000:+7.5% 5000:+4.6% 10000:+6.8% 20000:+5.8% 50000:+6.1%
+           alpha obs 0.275 +- 0.003 (quad +0.004 +- 0.002) | syn 0.272 +- 0.002 | D0 obs 0.0317 syn 0.0334
+  30<i<90  500:+8.3% 1000:+12.2% 2000:+1.1% 5000:+7.4% 10000:+7.4% 20000:+8.3%
+           alpha obs 0.276 +- 0.006 (quad +0.003 +- 0.005) | syn 0.276 +- 0.002 | D0 obs 0.0491 syn 0.0526
+  i>90     500:-1.4% 1000:+5.8% 2000:+0.5% 5000:+2.7% 10000:+5.1% 20000:+4.3% 50000:+4.3%
+           alpha obs 0.276 +- 0.003 (quad +0.000 +- 0.003) | syn 0.269 +- 0.003 | D0 obs 0.0584 syn 0.0601
+
+halves_gmn2025.json (train 279017): synthetic / observed held-out - 1, and the laws
+  i<30     500:+1.4% 1000:+8.0% 2000:-0.0% 5000:+1.9% 10000:+3.3% 20000:+6.0% 50000:+7.0%
+           alpha obs 0.277 +- 0.002 (quad +0.003 +- 0.002) | syn 0.259 +- 0.002 | D0 obs 0.0309 syn 0.0317
+  30<i<90  500:+3.0% 1000:+3.4% 2000:+6.7% 5000:+5.5% 10000:+6.7% 20000:+5.3% 50000:+7.7%
+           alpha obs 0.286 +- 0.003 (quad +0.003 +- 0.002) | syn 0.281 +- 0.001 | D0 obs 0.0503 syn 0.0532
+  i>90     500:-6.4% 1000:+7.4% 2000:+6.6% 5000:+1.2% 10000:+3.2% 20000:+4.2% 50000:+4.5%
+           alpha obs 0.271 +- 0.003 (quad -0.001 +- 0.002) | syn 0.269 +- 0.003 | D0 obs 0.0599 syn 0.0620
+
+extrapolate_gmn2025.json (train 55803): synthetic / observed held-out - 1, and the laws
+  i<30     500:-3.6% 1000:+0.3% 2000:+4.0% 5000:+1.1% 10000:-1.7% 20000:-0.7% 50000:-3.4% 100000:-3.6% 200000:-4.3%
+           alpha obs 0.267 +- 0.003 (quad +0.002 +- 0.002) | syn 0.282 +- 0.002 | D0 obs 0.0303 syn 0.0304
+  30<i<90  500:+4.9% 1000:+2.9% 2000:+3.0% 5000:+0.8% 10000:+0.2% 20000:+2.3% 50000:+2.8% 100000:+0.4%
+           alpha obs 0.283 +- 0.001 (quad +0.007 +- 0.001) | syn 0.287 +- 0.003 | D0 obs 0.0507 syn 0.0520
+  i>90     500:+1.8% 1000:-4.8% 2000:+1.9% 5000:+7.7% 10000:+0.9% 20000:+1.0% 50000:+2.9% 100000:+0.2%
+           alpha obs 0.270 +- 0.001 (quad +0.011 +- 0.001) | syn 0.269 +- 0.002 | D0 obs 0.0598 syn 0.0609
+=== showermask
+
+showermask_gmn2023.json: synthetic/observed - 1 by band and N (masked fraction obs/syn)
+  none         (0.00%/0.00%)
+    i<30     5000:+0.4% 10000:+4.3% 20000:+1.0% 50000:-0.3%
+    30<i<90  5000:+8.3% 10000:+2.5% 20000:+3.8% 50000:+4.4%
+    i>90     5000:+5.0% 10000:+4.7% 20000:+4.3% 50000:+5.8%
+  real         (6.32%/5.91%)
+    i<30     5000:-0.5% 10000:-0.9% 20000:-4.1% 50000:-5.5%
+    30<i<90  5000:+0.8% 10000:-0.2% 20000:+0.5% 50000:+1.4%
+    i>90     5000:+3.1% 10000:+0.6% 20000:+0.3% 50000:+2.1%
+  placebo+120  (3.12%/3.24%)
+    i<30     5000:+1.6% 10000:+0.2% 20000:-1.3% 50000:-0.1%
+    30<i<90  5000:+3.4% 10000:+3.7% 20000:+5.2% 50000:+5.1%
+    i>90     5000:+6.0% 10000:+7.7% 20000:+6.2% 50000:+6.9%
+  placebo+240  (3.94%/3.76%)
+    i<30     5000:+4.2% 10000:+1.8% 20000:-0.7% 50000:+1.7%
+    30<i<90  5000:+6.0% 10000:+1.9% 20000:+2.3% 50000:+4.1%
+    i>90     5000:+5.8% 10000:+4.3% 20000:+4.6% 50000:+5.0%
+
+showermask_gmn2024.json: synthetic/observed - 1 by band and N (masked fraction obs/syn)
+  none         (0.00%/0.00%)
+    i<30     5000:+5.7% 10000:+3.7% 20000:+6.2% 50000:+4.1%
+    30<i<90  5000:+7.9% 10000:+5.2% 20000:+4.6% 50000:+5.0%
+    i>90     5000:+2.7% 10000:+2.3% 20000:+4.6% 50000:+4.1%
+  real         (6.11%/5.72%)
+    i<30     5000:-2.3% 10000:+0.2% 20000:+1.8% 50000:+0.6%
+    30<i<90  5000:-1.1% 10000:+1.0% 20000:+0.9% 50000:+0.8%
+    i>90     5000:-1.5% 10000:-0.2% 20000:-0.6% 50000:-1.2%
+  placebo+120  (3.25%/3.27%)
+    i<30     5000:+1.6% 10000:+4.4% 20000:+5.2% 50000:+3.8%
+    30<i<90  5000:+6.6% 10000:+4.6% 20000:+6.4% 50000:+4.3%
+    i>90     5000:+6.9% 10000:+4.2% 20000:+4.2% 50000:+3.8%
+  placebo+240  (4.06%/3.95%)
+    i<30     5000:+1.6% 10000:+3.9% 20000:+5.3% 50000:+4.6%
+    30<i<90  5000:+4.6% 10000:+6.8% 20000:+6.6% 50000:+4.0%
+    i>90     5000:+4.3% 10000:+3.9% 20000:+3.2% 50000:+2.7%
+
+showermask_gmn2025.json: synthetic/observed - 1 by band and N (masked fraction obs/syn)
+  none         (0.00%/0.00%)
+    i<30     5000:+3.6% 10000:+5.8% 20000:+4.7% 50000:+4.6%
+    30<i<90  5000:+6.8% 10000:+5.9% 20000:+6.4% 50000:+5.9%
+    i>90     5000:+6.1% 10000:-0.3% 20000:+5.0% 50000:+3.4%
+  real         (6.17%/5.76%)
+    i<30     5000:+1.8% 10000:-2.3% 20000:+0.5% 50000:+0.4%
+    30<i<90  5000:+1.1% 10000:+6.0% 20000:+3.1% 50000:+2.7%
+    i>90     5000:+2.5% 10000:-1.4% 20000:-0.6% 50000:+0.0%
+  placebo+120  (3.23%/3.22%)
+    i<30     5000:-0.2% 10000:+2.3% 20000:+5.6% 50000:+4.1%
+    30<i<90  5000:+4.3% 10000:+7.2% 20000:+5.1% 50000:+5.6%
+    i>90     5000:+2.3% 10000:+2.2% 20000:+6.0% 50000:+3.3%
+  placebo+240  (3.99%/3.85%)
+    i<30     5000:+3.6% 10000:+3.1% 20000:+5.0% 50000:+4.4%
+    30<i<90  5000:+9.7% 10000:+6.5% 20000:+5.5% 50000:+5.8%
+    i>90     5000:+2.7% 10000:+3.7% 20000:+2.1% 50000:+2.9%
+=== errors
+
+twins 2023: 3237 pairs; D_SH between the two solutions {'5': 0.0042468995766860255, '16': 0.009392253002690056, '50': 0.02854598855645765, '84': 0.07958996534710266, '95': 0.14224558383716687}; robust sd of normalised differences {'vg': 2.5, 'e': 2.25, 'q': 1.65, 'beta_g': 1.51}
+
+twins 2024: 8926 pairs; D_SH between the two solutions {'5': 0.003943845904752735, '16': 0.008571071072825566, '50': 0.02760314553974054, '84': 0.07978909049378002, '95': 0.14137292515397906}; robust sd of normalised differences {'vg': 2.02, 'e': 1.85, 'q': 1.43, 'beta_g': 1.32}
+
+twins 2025: 40472 pairs; D_SH between the two solutions {'5': 0.004502593913552006, '16': 0.00977722642884249, '50': 0.031020657551325742, '84': 0.0820191368457782, '95': 0.14625916007112433}; robust sd of normalised differences {'vg': 2.51, 'e': 2.23, 'q': 1.7, 'beta_g': 1.5}
+
+cuts_gmn2023.json: observed D*(N) of each subset over the base catalogue
+  base               n=260847  i<30: 2000:+0.0% 5000:+0.0% 10000:+0.0% 20000:+0.0%  30<i<90: 2000:+0.0% 5000:+0.0% 10000:+0.0% 20000:+0.0%  i>90: 2000:+0.0% 5000:+0.0% 10000:+0.0% 20000:+0.0%
+  e<0.95             n=218727  i<30: 2000:+0.3% 5000:-3.9% 10000:-1.5% 20000:-2.0%  30<i<90: 2000:-3.5% 5000:-6.0% 10000:-7.8% 20000:-4.7%  i>90: 2000:-4.4% 5000:-1.9% 10000:-4.9% 20000:-5.4%
+  nstat>=3           n=144107  i<30: 2000:+4.1% 5000:+0.1% 10000:-0.3% 20000:+0.6%  30<i<90: 2000:-0.5% 5000:+1.4% 10000:-4.6% 20000:-2.9%  i>90: 2000:+2.5% 5000:-0.5% 10000:-1.7% 20000:-3.0%
+  both               n=120585  i<30: 2000:-2.2% 5000:-0.5% 10000:-2.2% 20000:-1.7%  30<i<90: 2000:-12.7% 5000:-5.6% 10000:-8.8% 20000:-7.1%  i>90: 2000:-6.5% 5000:-4.7% 10000:-6.8% 20000:-7.2%
+  synthetic e<0.95   n=335130  i<30: 2000:+5.1% 5000:-0.4% 10000:-1.5% 20000:-2.1%  30<i<90: 2000:-7.1% 5000:-0.5% 10000:-5.4% 20000:-3.1%  i>90: 2000:-1.7% 5000:+0.7% 10000:-1.4% 20000:-1.4%
+
+cuts_gmn2024.json: observed D*(N) of each subset over the base catalogue
+  base               n=407682  i<30: 2000:+0.0% 5000:+0.0% 10000:+0.0% 20000:+0.0%  30<i<90: 2000:+0.0% 5000:+0.0% 10000:+0.0% 20000:+0.0%  i>90: 2000:+0.0% 5000:+0.0% 10000:+0.0% 20000:+0.0%
+  e<0.95             n=345050  i<30: 2000:-5.3% 5000:+0.1% 10000:-0.8% 20000:-2.2%  30<i<90: 2000:-2.4% 5000:-0.7% 10000:-2.9% 20000:-4.9%  i>90: 2000:-6.0% 5000:-3.8% 10000:-5.2% 20000:-2.6%
+  nstat>=3           n=224554  i<30: 2000:-6.1% 5000:+1.1% 10000:+0.2% 20000:-2.8%  30<i<90: 2000:+0.2% 5000:-1.3% 10000:-0.1% 20000:-4.3%  i>90: 2000:-0.9% 5000:-0.1% 10000:-2.2% 20000:+0.9%
+  both               n=189520  i<30: 2000:-3.8% 5000:-2.6% 10000:-1.9% 20000:-3.7%  30<i<90: 2000:-4.7% 5000:-3.4% 10000:-4.7% 20000:-8.4%  i>90: 2000:-2.8% 5000:-4.6% 10000:-6.5% 20000:-3.9%
+  synthetic e<0.95   n=338382  i<30: 2000:+0.1% 5000:+4.1% 10000:+3.6% 20000:+2.0%  30<i<90: 2000:-0.8% 5000:+0.1% 10000:+2.7% 20000:-2.0%  i>90: 2000:-2.7% 5000:-1.5% 10000:-4.1% 20000:-1.7%
+
+tails_cams.json: synthetic/observed percentile of the NN distance; chance-pair error (1+b)^k - 1 at the 5th
+  i<30     N= 4000  p0.1 +2.9%  p1 +0.1%  p5 +2.1%  -> chance pairs +8% (k=3.76)
+  i<30     N=20000  p0.1 -0.8%  p1 +2.2%  p5 +1.9%  -> chance pairs +7% (k=3.76)
+  30<i<90  N= 4000  p0.1 -4.0%  p1 -3.1%  p5 +0.2%  -> chance pairs +1% (k=3.72)
+  i>90     N= 4000  p0.1 -8.0%  p1 -5.3%  p5 +0.7%  -> chance pairs +2% (k=3.61)
+  i>90     N=20000  p0.1 -13.6%  p1 -7.5%  p5 -4.1%  -> chance pairs -14% (k=3.61)
+
+tails_gmn2023.json: synthetic/observed percentile of the NN distance; chance-pair error (1+b)^k - 1 at the 5th
+  i<30     N= 4000  p0.1 -6.9%  p1 +1.0%  p5 +0.6%  -> chance pairs +2% (k=3.63)
+  i<30     N=20000  p0.1 +25.3%  p1 +12.3%  p5 +3.2%  -> chance pairs +12% (k=3.63)
+  30<i<90  N= 4000  p0.1 +0.8%  p1 +1.2%  p5 +1.7%  -> chance pairs +6% (k=3.42)
+  30<i<90  N=20000  p0.1 +11.1%  p1 +4.7%  p5 +2.5%  -> chance pairs +9% (k=3.42)
+  i>90     N= 4000  p0.1 -0.3%  p1 +4.9%  p5 +3.7%  -> chance pairs +14% (k=3.64)
+  i>90     N=20000  p0.1 +2.7%  p1 +8.9%  p5 +4.9%  -> chance pairs +19% (k=3.64)
+
+tails_gmn2024.json: synthetic/observed percentile of the NN distance; chance-pair error (1+b)^k - 1 at the 5th
+  i<30     N= 4000  p0.1 +35.0%  p1 +4.3%  p5 +1.4%  -> chance pairs +5% (k=3.57)
+  i<30     N=20000  p0.1 +11.3%  p1 +10.3%  p5 +3.4%  -> chance pairs +13% (k=3.57)
+  30<i<90  N= 4000  p0.1 +3.3%  p1 +4.4%  p5 +7.0%  -> chance pairs +30% (k=3.87)
+  30<i<90  N=20000  p0.1 +30.4%  p1 +10.3%  p5 +3.8%  -> chance pairs +16% (k=3.87)
+  i>90     N= 4000  p0.1 -0.8%  p1 -1.8%  p5 -0.7%  -> chance pairs -3% (k=3.64)
+  i>90     N=20000  p0.1 +10.6%  p1 +6.6%  p5 +3.4%  -> chance pairs +13% (k=3.64)
+
+tails_gmn2025.json: synthetic/observed percentile of the NN distance; chance-pair error (1+b)^k - 1 at the 5th
+  i<30     N= 4000  p0.1 +7.9%  p1 +12.4%  p5 +5.4%  -> chance pairs +21% (k=3.56)
+  i<30     N=20000  p0.1 +16.0%  p1 +10.9%  p5 +4.1%  -> chance pairs +15% (k=3.56)
+  30<i<90  N= 4000  p0.1 +46.9%  p1 +12.6%  p5 +8.2%  -> chance pairs +33% (k=3.67)
+  30<i<90  N=20000  p0.1 +24.9%  p1 +16.2%  p5 +6.9%  -> chance pairs +28% (k=3.67)
+  i>90     N= 4000  p0.1 +21.1%  p1 +13.3%  p5 +5.7%  -> chance pairs +24% (k=3.81)
+  i>90     N=20000  p0.1 +9.4%  p1 +3.9%  p5 +3.1%  -> chance pairs +12% (k=3.81)

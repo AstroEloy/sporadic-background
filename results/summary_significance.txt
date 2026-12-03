@@ -1,0 +1,126 @@
+# Calibration of Test I, closeness under the five functions, joint bandwidths, and other numbers
+
+=== injection.py summary (calibration and comparison of the two tests)
+calibration_groups_cams.json: groups of random centres; 6.8 % of the orbits inside the windows of listed showers
+  synthetic catalogue, fitted to it (Test I)
+  refitted  M=10 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.05 %  p_up < 0.05: 1.2 %  p < 0.05: 5.5 %  variance / mean of the counts 0.99
+  refitted  M=20 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.10 %  p_up < 0.05: 0.8 %  p < 0.05: 3.5 %  variance / mean of the counts 1.01
+  refitted  M=40 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.00 %  p_up < 0.05: 0.1 %  p < 0.05: 1.7 %  variance / mean of the counts 0.97
+  refitted  M=80 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.00 %  p_up < 0.05: 0.0 %  p < 0.05: 0.7 %  variance / mean of the counts 0.95
+  refitted  all: 0 of 8000 groups with p_up < 0.001 (0.00 %), 0 of 2000 centres
+  synthetic catalogue, generating model (no fit)
+  synthetic M=10 n=2000  p_up < 0.001:   3 (0.15 %)  p < 0.001: 0.75 %  p_up < 0.05: 4.0 %  p < 0.05: 13.0 %  variance / mean of the counts 0.97
+  synthetic M=20 n=2000  p_up < 0.001:   1 (0.05 %)  p < 0.001: 0.60 %  p_up < 0.05: 4.2 %  p < 0.05: 11.1 %  variance / mean of the counts 0.99
+  synthetic M=40 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.25 %  p_up < 0.05: 2.5 %  p < 0.05: 8.9 %  variance / mean of the counts 0.96
+  synthetic M=80 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.20 %  p_up < 0.05: 1.7 %  p < 0.05: 6.9 %  variance / mean of the counts 0.92
+  synthetic all: 4 of 8000 groups with p_up < 0.001 (0.05 %), 4 of 2000 centres
+  input subsample (Test I)
+  observed  M=10 n=2000  p_up < 0.001:   3 (0.15 %)  p < 0.001: 0.50 %  p_up < 0.05: 2.1 %  p < 0.05: 7.7 %  variance / mean of the counts 0.97
+  observed  M=20 n=2000  p_up < 0.001:   2 (0.10 %)  p < 0.001: 0.40 %  p_up < 0.05: 1.6 %  p < 0.05: 5.4 %  variance / mean of the counts 0.99
+  observed  M=40 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.25 %  p_up < 0.05: 1.5 %  p < 0.05: 4.0 %  variance / mean of the counts 0.97
+  observed  M=80 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.15 %  p_up < 0.05: 1.1 %  p < 0.05: 3.2 %  variance / mean of the counts 0.98
+  observed  all: 5 of 8000 groups with p_up < 0.001 (0.06 %), 4 of 2000 centres
+            members inside listed showers: 41 % of those of the significant groups, 7 % of the others; groups with at least a quarter: 80 % and 10 %
+            groups with none                of the members inside listed showers:  1 of 4239 with p_up < 0.001 (0.02 %, 95 % interval 0.00-0.13 %), 1 centres
+            groups with less than a quarter of the members inside listed showers:  1 of 7204 with p_up < 0.001 (0.01 %, 95 % interval 0.00-0.08 %), 1 centres
+            groups with at least a quarter  of the members inside listed showers:  4 of 796 with p_up < 0.001 (0.50 %, 95 % interval 0.14-1.28 %), 3 centres
+
+calibration_groups_gmn2023.json: groups of random centres; 6.3 % of the orbits inside the windows of listed showers
+  synthetic catalogue, fitted to it (Test I)
+  refitted  M=10 n=2000  p_up < 0.001:   1 (0.05 %)  p < 0.001: 0.15 %  p_up < 0.05: 0.9 %  p < 0.05: 5.2 %  variance / mean of the counts 0.99
+  refitted  M=20 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.10 %  p_up < 0.05: 0.7 %  p < 0.05: 4.2 %  variance / mean of the counts 1.00
+  refitted  M=40 n=2000  p_up < 0.001:   2 (0.10 %)  p < 0.001: 0.25 %  p_up < 0.05: 1.7 %  p < 0.05: 4.0 %  variance / mean of the counts 1.00
+  refitted  M=80 n=2000  p_up < 0.001:   3 (0.15 %)  p < 0.001: 0.50 %  p_up < 0.05: 2.2 %  p < 0.05: 3.9 %  variance / mean of the counts 1.00
+  refitted  all: 6 of 8000 groups with p_up < 0.001 (0.07 %), 4 of 2000 centres
+  synthetic catalogue, generating model (no fit)
+  synthetic M=10 n=2000  p_up < 0.001:   1 (0.05 %)  p < 0.001: 0.75 %  p_up < 0.05: 4.1 %  p < 0.05: 13.0 %  variance / mean of the counts 1.03
+  synthetic M=20 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.45 %  p_up < 0.05: 3.4 %  p < 0.05: 10.6 %  variance / mean of the counts 1.06
+  synthetic M=40 n=2000  p_up < 0.001:   1 (0.05 %)  p < 0.001: 0.35 %  p_up < 0.05: 2.9 %  p < 0.05: 9.7 %  variance / mean of the counts 1.06
+  synthetic M=80 n=2000  p_up < 0.001:   0 (0.00 %)  p < 0.001: 0.20 %  p_up < 0.05: 2.6 %  p < 0.05: 7.7 %  variance / mean of the counts 1.05
+  synthetic all: 2 of 8000 groups with p_up < 0.001 (0.03 %), 2 of 2000 centres
+  input subsample (Test I)
+  observed  M=10 n=2000  p_up < 0.001:   8 (0.40 %)  p < 0.001: 1.90 %  p_up < 0.05: 5.1 %  p < 0.05: 9.4 %  variance / mean of the counts 1.01
+  observed  M=20 n=2000  p_up < 0.001:  22 (1.10 %)  p < 0.001: 1.95 %  p_up < 0.05: 5.1 %  p < 0.05: 9.0 %  variance / mean of the counts 1.02
+  observed  M=40 n=2000  p_up < 0.001:  24 (1.20 %)  p < 0.001: 1.95 %  p_up < 0.05: 4.4 %  p < 0.05: 7.1 %  variance / mean of the counts 1.03
+  observed  M=80 n=2000  p_up < 0.001:  22 (1.10 %)  p < 0.001: 2.05 %  p_up < 0.05: 4.2 %  p < 0.05: 6.5 %  variance / mean of the counts 1.04
+  observed  all: 76 of 8000 groups with p_up < 0.001 (0.95 %), 43 of 2000 centres
+            members inside listed showers: 52 % of those of the significant groups, 7 % of the others; groups with at least a quarter: 88 % and 9 %
+            groups with none                of the members inside listed showers:  4 of 4541 with p_up < 0.001 (0.09 %, 95 % interval 0.02-0.23 %), 4 centres
+            groups with less than a quarter of the members inside listed showers:  9 of 7191 with p_up < 0.001 (0.13 %, 95 % interval 0.06-0.24 %), 9 centres
+            groups with at least a quarter  of the members inside listed showers: 67 of 809 with p_up < 0.001 (8.28 %, 95 % interval 6.48-10.40 %), 35 centres
+
+cams: the two tests compared, 80 injected streams and 120 random groups
+  Test I  p_up < 0.001: 36 % of the streams, 0.0 % of the random groups; area under the ROC curve of p, streams against random groups, M = 10, 20, 40, 80: 0.82, 0.89, 0.98, 0.99
+  Test II p_up < 0.001: 79 % of the streams, 45.8 % of the random groups; area under the ROC curve of p, streams against random groups, M = 10, 20, 40, 80: 0.77, 0.80, 0.90, 0.94
+  0 of 30 random groups ( 0 %): streams detected, M = 10, 20, 40, 80: Test I  55  65  65  90; Test II  45  45  55  65
+  1 of 30 random groups ( 3 %): streams detected, M = 10, 20, 40, 80: Test I  55  65  95  90; Test II  45  55  55  75
+  3 of 30 random groups (10 %): streams detected, M = 10, 20, 40, 80: Test I  75  70  95 100; Test II  45  60  85  85
+  6 of 30 random groups (20 %): streams detected, M = 10, 20, 40, 80: Test I  75  85 100 100; Test II  60  65  85  90
+  9 of 30 random groups (30 %): streams detected, M = 10, 20, 40, 80: Test I  75  85 100 100; Test II  75  70  85  95
+  Test I >= Test II in 36 of 36 combinations of M and k = 1 to 9 (3 to 30 %)
+  centre of the random group with the smallest p of Test I, per M: [3423, 19289, 19289, 3488]; without it, no false positives: Test I  55  65  95  90; Test II  45  45  55  65
+  mean difference of the areas (Test I - Test II) 0.068, 95 % bootstrap interval [0.032, 0.110]
+
+gmn2023: the two tests compared, 80 injected streams and 120 random groups
+  Test I  p_up < 0.001: 40 % of the streams, 0.8 % of the random groups; area under the ROC curve of p, streams against random groups, M = 10, 20, 40, 80: 0.85, 0.89, 0.94, 0.96
+  Test II p_up < 0.001: 85 % of the streams, 53.3 % of the random groups; area under the ROC curve of p, streams against random groups, M = 10, 20, 40, 80: 0.81, 0.85, 0.93, 0.91
+  0 of 30 random groups ( 0 %): streams detected, M = 10, 20, 40, 80: Test I   0  45  55  75; Test II  30  55  60  80
+  1 of 30 random groups ( 3 %): streams detected, M = 10, 20, 40, 80: Test I  70  65  85  90; Test II  45  60  75  80
+  3 of 30 random groups (10 %): streams detected, M = 10, 20, 40, 80: Test I  70  70  90  90; Test II  55  60  85  85
+  6 of 30 random groups (20 %): streams detected, M = 10, 20, 40, 80: Test I  80  80  95  95; Test II  70  70  85  90
+  9 of 30 random groups (30 %): streams detected, M = 10, 20, 40, 80: Test I  85  85  95  95; Test II  70  85  95  90
+  Test I >= Test II in 36 of 36 combinations of M and k = 1 to 9 (3 to 30 %)
+  centre of the random group with the smallest p of Test I, per M: [39, 39, 39, 39]; without it, no false positives: Test I  70  65  85  90; Test II  45  60  60  80
+  mean difference of the areas (Test I - Test II) 0.038, 95 % bootstrap interval [-0.007, 0.087]
+
+=== extra_tests.py summary (closeness)
+cams: closeness to the input orbits under the five functions, 3 splits
+  D_SH   R 0.931  f5 6.9 %  R at the 1st percentile 0.85
+  D_H    R 0.934  f5 6.9 %  R at the 1st percentile 0.85
+  rho_1  R 0.927  f5 6.7 %  R at the 1st percentile 0.88
+  rho_2  R 0.928  f5 6.2 %  R at the 1st percentile 0.91
+  D_N    R 0.905  f5 9.0 %  R at the 1st percentile 0.75
+gmn2023: closeness to the input orbits under the five functions, 3 splits
+  D_SH   R 0.929  f5 7.2 %  R at the 1st percentile 0.87
+  D_H    R 0.931  f5 7.2 %  R at the 1st percentile 0.85
+  rho_1  R 0.924  f5 6.9 %  R at the 1st percentile 0.90
+  rho_2  R 0.923  f5 6.3 %  R at the 1st percentile 0.98
+  D_N    R 0.901  f5 8.0 %  R at the 1st percentile 0.85
+
+=== joint_widths.py summary
+
+joint_gmn2023_k0.json: likelihood optimum h_d 0.065 h_s 0.18 gamma 0.375 (R_int 0.878, log-likelihood -2.9737); rule: h_d 0.0752
+  h_s 0.18 gamma 0.375 h_d 0.0752 (step +3) R_int 0.910  log-likelihood - optimum -0.0009  R 0.926  f5 7.2 %  D*(4000) +3.7 / +5.1 / +6.0  D*(N) +2.9 / +3.8 / +1.0 %  <- rule
+  h_s 0.18 gamma 0.250 h_d 0.0717 (step +2) R_int 0.903  log-likelihood - optimum -0.0022  R 0.913  f5 6.2 %  D*(4000) +8.1 / +2.0 / +1.1  D*(N) +8.2 / +1.1 / +2.9 %
+  h_s 0.27 gamma 0.375 h_d 0.0683 (step +1) R_int 0.911  log-likelihood - optimum -0.0047  R 0.918  f5 7.0 %  D*(4000) +2.6 / +1.2 / +7.1  D*(N) +5.7 / +0.7 / +4.0 %
+  h_s 0.18 gamma 0.500 h_d 0.0717 (step +2) R_int 0.902  log-likelihood - optimum -0.0050  R 0.913  f5 9.7 %  D*(4000) -6.8 / +3.4 / +7.3  D*(N) -6.1 / -0.4 / +4.2 %
+  h_s 0.12 gamma 0.375 h_d 0.0752 (step +3) R_int 0.902  log-likelihood - optimum -0.0053  R 0.921  f5 8.3 %  D*(4000) -0.5 / +0.1 / +7.0  D*(N) -0.7 / -3.3 / +4.9 %
+  h_s 0.27 gamma 0.250 h_d 0.0683 (step +1) R_int 0.909  log-likelihood - optimum -0.0071  R 0.922  f5 5.4 %  D*(4000) +5.1 / +4.9 / +1.6  D*(N) +9.6 / -1.8 / -1.2 %
+  h_s 0.27 gamma 0.500 h_d 0.0683 (step +1) R_int 0.907  log-likelihood - optimum -0.0089  R 0.916  f5 8.8 %  D*(4000) -3.6 / -3.3 / +4.4  D*(N) -6.3 / -5.1 / +3.6 %
+  h_s 0.12 gamma 0.500 h_d 0.0752 (step +3) R_int 0.910  log-likelihood - optimum -0.0092  R 0.916  f5 10.4 %  D*(4000) -7.0 / -2.6 / +6.4  D*(N) -13.6 / -4.8 / +2.8 %
+  h_s 0.12 gamma 0.250 h_d 0.0752 (step +3) R_int 0.901  log-likelihood - optimum -0.0092  R 0.914  f5 6.6 %  D*(4000) +4.7 / +4.5 / -0.0  D*(N) +4.3 / +1.3 / -0.7 %
+  the constrained optimum is better than the rule by 0.0000 per orbit (the limit costs 0.0009)
+
+=== paper_numbers.py years raking gamma ellipse lead
+== years
+  N = 4000      i<30     yearly means +2.2  +2.7  +3.6  mean +2.9  95 % interval [+1.1, +4.7] %
+  N = 4000      30<i<90  yearly means +0.3  +1.5  -2.5  mean -0.2  95 % interval [-5.4, +4.9] %
+  N = 4000      i>90     yearly means +6.1  +6.0  +3.7  mean +5.3  95 % interval [+1.9, +8.6] %
+  N = partition i<30     yearly means +3.1  +3.0  +4.0  mean +3.4  95 % interval [+1.9, +4.8] %
+  N = partition 30<i<90  yearly means +0.5  +0.4  -3.3  mean -0.8  95 % interval [-6.2, +4.6] %
+  N = partition i>90     yearly means +4.6  +5.8  +3.8  mean +4.8  95 % interval [+2.2, +7.3] %
+== raking
+  320 calibrations: 3 to 11 iterations (median 4); largest deviation of a bin proportion 2.0e-04
+== gamma
+  gmn2023 profile over (h_d, h_s): 0.250 -0.0005  0.375 +0.0000  0.500 -0.0034  0.625 -0.0116  0.750 -0.0271; vertex of the parabola through the three lowest: gamma = 0.33
+  gmn2024 profile over (h_d, h_s): 0.250 +0.0000  0.375 -0.0011  0.500 -0.0059  0.625 -0.0143  0.750 -0.0291; vertex of the parabola through the three lowest: gamma = 0.27
+  gmn2025 profile over (h_d, h_s): 0.250 +0.0000  0.375 -0.0007  0.500 -0.0047  0.625 -0.0128  0.750 -0.0274; vertex of the parabola through the three lowest: gamma = 0.28
+== ellipse
+  cams     |difference|, median and 99th percentile: q 1.3e-04 6.0e-04  e 4.0e-04 1.4e-03  i 6.7e-03 4.2e-02  inva 5.8e-04 1.6e-03
+  gmn2023  |difference|, median and 99th percentile: q 1.1e-04 4.3e-04  e 3.1e-04 1.1e-03  i 5.6e-03 2.9e-02  inva 5.4e-04 1.2e-03
+  gmn2025  |difference|, median and 99th percentile: q 1.1e-04 4.4e-04  e 3.2e-04 1.1e-03  i 5.3e-03 2.9e-02  inva 5.4e-04 1.2e-03
+== lead
+  gmn2023 centre 39, M = 10: 9 members inside listed showers; HYD 16: 9, CAP 1: 0
+  gmn2023 centre 39, M = 20: 18 members inside listed showers; HYD 16: 18, CAP 1: 0
+  gmn2023 centre 39, M = 40: 31 members inside listed showers; HYD 16: 30, JMH 1183: 1
+  gmn2023 centre 39, M = 80: 38 members inside listed showers; HYD 16: 34, EHY 529: 2

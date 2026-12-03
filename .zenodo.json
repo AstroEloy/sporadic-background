@@ -1,0 +1,8 @@
+{
+  "title": "sporadic-background: a synthetic sporadic meteoroid background generator (version 3.2)",
+  "upload_type": "software",
+  "creators": [{"name": "Peña-Asensio, Eloy", "affiliation": "Universitat d'Alacant"}],
+  "description": "Code of the paper 'A synthetic sporadic meteoroid background for estimating the probability of chance orbital similarity' (A&A, submitted): the generator (version 3.2), the validation tests, the cleaning of the CAMS and GMN catalogues, and the scripts that reproduce every figure and table. The result files, the protocol of the confirmation with its checksums and the log of changes are archived with it. No catalogue data are included.",
+  "license": "MIT",
+  "keywords": ["meteors", "meteoroids", "sporadic background", "orbital similarity", "kernel density estimation", "significance test"]
+}

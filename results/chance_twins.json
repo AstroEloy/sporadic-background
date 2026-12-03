@@ -1,0 +1,37 @@
+{
+ "2019": {
+  "rows": 50263,
+  "pairs": 34,
+  "chance_pairs_shift_1000s": 0
+ },
+ "2020": {
+  "rows": 125098,
+  "pairs": 3778,
+  "chance_pairs_shift_1000s": 3
+ },
+ "2021": {
+  "rows": 211851,
+  "pairs": 3589,
+  "chance_pairs_shift_1000s": 2
+ },
+ "2022": {
+  "rows": 334661,
+  "pairs": 5793,
+  "chance_pairs_shift_1000s": 0
+ },
+ "2023": {
+  "rows": 451903,
+  "pairs": 4443,
+  "chance_pairs_shift_1000s": 4
+ },
+ "2024": {
+  "rows": 682476,
+  "pairs": 12031,
+  "chance_pairs_shift_1000s": 0
+ },
+ "2025": {
+  "rows": 966072,
+  "pairs": 53247,
+  "chance_pairs_shift_1000s": 13
+ }
+}

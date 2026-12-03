@@ -1,0 +1,13 @@
+name: sporadic-bg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.4
+  - scipy=1.17
+  - pandas=3.0
+  - matplotlib
+  - pytest
+  - pip
+  - pip:
+      - -e .

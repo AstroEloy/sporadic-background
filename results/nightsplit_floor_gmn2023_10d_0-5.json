@@ -1,0 +1,37 @@
+[
+ {
+  "tag": "night gmn2023 10d k0",
+  "n_ref": 29015,
+  "n_real": 29015,
+  "real_memorisation": 0.7133338796124238,
+  "real_close": 0.17980354988798897
+ },
+ {
+  "tag": "night gmn2023 10d k1",
+  "n_ref": 29015,
+  "n_real": 29015,
+  "real_memorisation": 0.6816918227263232,
+  "real_close": 0.1773910046527658
+ },
+ {
+  "tag": "night gmn2023 10d k2",
+  "n_ref": 29015,
+  "n_real": 29015,
+  "real_memorisation": 0.6737988754446607,
+  "real_close": 0.1792865759090126
+ },
+ {
+  "tag": "night gmn2023 10d k3",
+  "n_ref": 29015,
+  "n_real": 29015,
+  "real_memorisation": 0.6519256674748851,
+  "real_close": 0.18473203515423056
+ },
+ {
+  "tag": "night gmn2023 10d k4",
+  "n_ref": 29015,
+  "n_real": 29015,
+  "real_memorisation": 0.6130700268852335,
+  "real_close": 0.2048250904704463
+ }
+]

@@ -1,0 +1,154 @@
+# Threshold per sporadic source (scripts/sources.py summary)
+
+sources_cams.json
+  observed  fractions: antihelion 16.5 %  helion 0.1 %  apex 23.8 %  N toroidal 8.0 %  S toroidal 0.3 %  other 51.2 %
+            i<30     antihelion 41.1 %  helion 0.2 %  apex 0.1 %  N toroidal 0.1 %  S toroidal 0.0 %  other 58.5 %
+            30<i<90  antihelion 4.9 %  helion 0.2 %  apex 0.1 %  N toroidal 24.4 %  S toroidal 0.5 %  other 69.8 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 54.2 %  N toroidal 8.1 %  S toroidal 0.6 %  other 37.1 %
+            i<30     D*(5000) 0.0338  of D_SH^2: q 22 %  e 22 %  inclination 29 %  perihelion 27 %  difference in solar longitude: median 1.9, 90th pct 4.6 deg
+            30<i<90  D*(5000) 0.0524  of D_SH^2: q 3 %  e 22 %  inclination 54 %  perihelion 21 %  difference in solar longitude: median 1.0, 90th pct 2.9 deg
+            i>90     D*(5000) 0.0638  of D_SH^2: q 11 %  e 26 %  inclination 41 %  perihelion 22 %  difference in solar longitude: median 1.9, 90th pct 6.4 deg
+  synthetic fractions: antihelion 16.4 %  helion 0.1 %  apex 23.6 %  N toroidal 7.9 %  S toroidal 0.4 %  other 51.6 %
+            i<30     antihelion 40.5 %  helion 0.2 %  apex 0.1 %  N toroidal 0.1 %  S toroidal 0.0 %  other 59.1 %
+            30<i<90  antihelion 5.1 %  helion 0.2 %  apex 0.2 %  N toroidal 23.9 %  S toroidal 0.5 %  other 70.1 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 54.0 %  N toroidal 8.0 %  S toroidal 0.6 %  other 37.3 %
+            i<30     D*(5000) 0.0356  of D_SH^2: q 20 %  e 22 %  inclination 32 %  perihelion 26 %  difference in solar longitude: median 1.6, 90th pct 5.0 deg
+            30<i<90  D*(5000) 0.0497  of D_SH^2: q 3 %  e 23 %  inclination 52 %  perihelion 23 %  difference in solar longitude: median 0.9, 90th pct 2.6 deg
+            i>90     D*(5000) 0.0601  of D_SH^2: q 9 %  e 25 %  inclination 42 %  perihelion 25 %  difference in solar longitude: median 1.3, 90th pct 5.0 deg
+  antihelion N <= 5000  alpha 0.279 +- 0.008  k 3.58 (3.39-3.79)  generator alpha 0.271 | D*(2000) 0.0332 | generator / observed: 500:+1.9% 1000:+1.1% 2000:+3.7% 5000:+3.3%
+  apex       N <= 10000 alpha 0.268 +- 0.005  k 3.73 (3.60-3.87)  generator alpha 0.277 | D*(2000) 0.0628 | generator / observed: 500:+1.1% 1000:-0.6% 2000:-0.5% 5000:-0.8% 10000:-2.4%
+  N toroidal N <= 2000  alpha 0.259 +- 0.015  k 3.86 (3.46-4.35)  generator alpha 0.285 | D*(2000) 0.0591 | generator / observed: 500:-1.0% 1000:-6.4% 2000:-4.5%
+
+sources_gmn2023.json
+  observed  fractions: antihelion 16.1 %  helion 0.1 %  apex 18.6 %  N toroidal 8.9 %  S toroidal 2.7 %  other 53.7 %
+            i<30     antihelion 39.0 %  helion 0.1 %  apex 0.0 %  N toroidal 0.1 %  S toroidal 0.0 %  other 60.8 %
+            30<i<90  antihelion 4.4 %  helion 0.1 %  apex 0.0 %  N toroidal 21.4 %  S toroidal 7.1 %  other 66.9 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 48.5 %  N toroidal 10.2 %  S toroidal 2.8 %  other 38.4 %
+            i<30     D*(5000) 0.0294  of D_SH^2: q 21 %  e 23 %  inclination 31 %  perihelion 25 %  difference in solar longitude: median 1.3, 90th pct 4.2 deg
+            30<i<90  D*(5000) 0.0466  of D_SH^2: q 3 %  e 21 %  inclination 47 %  perihelion 28 %  difference in solar longitude: median 1.0, 90th pct 2.5 deg
+            i>90     D*(5000) 0.0549  of D_SH^2: q 6 %  e 27 %  inclination 43 %  perihelion 24 %  difference in solar longitude: median 1.2, 90th pct 3.3 deg
+  synthetic fractions: antihelion 16.0 %  helion 0.1 %  apex 18.6 %  N toroidal 8.9 %  S toroidal 2.7 %  other 53.7 %
+            i<30     antihelion 38.9 %  helion 0.1 %  apex 0.0 %  N toroidal 0.1 %  S toroidal 0.0 %  other 60.9 %
+            30<i<90  antihelion 4.3 %  helion 0.1 %  apex 0.1 %  N toroidal 21.4 %  S toroidal 7.2 %  other 66.9 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 48.6 %  N toroidal 10.1 %  S toroidal 2.7 %  other 38.6 %
+            i<30     D*(5000) 0.0285  of D_SH^2: q 14 %  e 26 %  inclination 32 %  perihelion 28 %  difference in solar longitude: median 0.9, 90th pct 2.4 deg
+            30<i<90  D*(5000) 0.0521  of D_SH^2: q 3 %  e 26 %  inclination 47 %  perihelion 23 %  difference in solar longitude: median 1.0, 90th pct 2.7 deg
+            i>90     D*(5000) 0.0574  of D_SH^2: q 7 %  e 23 %  inclination 43 %  perihelion 26 %  difference in solar longitude: median 1.3, 90th pct 4.4 deg
+  antihelion N <= 20000 alpha 0.288 +- 0.005  k 3.47 (3.36-3.59)  generator alpha 0.287 | D*(2000) 0.0251 | generator / observed: 500:+10.2% 1000:+8.8% 2000:+10.2% 5000:+12.2% 10000:+10.9% 20000:+9.2%
+  apex       N <= 20000 alpha 0.272 +- 0.003  k 3.68 (3.59-3.77)  generator alpha 0.266 | D*(2000) 0.0586 | generator / observed: 500:+3.5% 1000:+2.7% 2000:+4.2% 5000:+3.2% 10000:+5.3% 20000:+5.4%
+  N toroidal N <= 20000 alpha 0.274 +- 0.005  k 3.65 (3.51-3.79)  generator alpha 0.274 | D*(2000) 0.0427 | generator / observed: 500:+11.6% 1000:+2.6% 2000:+9.1% 5000:+8.3% 10000:+7.1% 20000:+8.9%
+  S toroidal N <= 5000  alpha 0.276 +- 0.009  k 3.62 (3.41-3.86)  generator alpha 0.280 | D*(2000) 0.0395 | generator / observed: 500:+13.8% 1000:+9.1% 2000:+15.2% 5000:+10.9%
+
+sources_gmn2024.json
+  observed  fractions: antihelion 17.1 %  helion 0.1 %  apex 17.1 %  N toroidal 7.1 %  S toroidal 4.5 %  other 54.1 %
+            i<30     antihelion 38.9 %  helion 0.1 %  apex 0.0 %  N toroidal 0.0 %  S toroidal 0.0 %  other 60.9 %
+            30<i<90  antihelion 4.8 %  helion 0.1 %  apex 0.0 %  N toroidal 17.3 %  S toroidal 12.2 %  other 65.6 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 47.5 %  N toroidal 8.7 %  S toroidal 4.9 %  other 38.9 %
+            i<30     D*(5000) 0.0312  of D_SH^2: q 18 %  e 22 %  inclination 33 %  perihelion 26 %  difference in solar longitude: median 1.3, 90th pct 3.2 deg
+            30<i<90  D*(5000) 0.0502  of D_SH^2: q 4 %  e 23 %  inclination 47 %  perihelion 26 %  difference in solar longitude: median 1.0, 90th pct 2.8 deg
+            i>90     D*(5000) 0.0563  of D_SH^2: q 10 %  e 22 %  inclination 42 %  perihelion 25 %  difference in solar longitude: median 1.6, 90th pct 4.4 deg
+  synthetic fractions: antihelion 17.1 %  helion 0.1 %  apex 17.0 %  N toroidal 7.0 %  S toroidal 4.5 %  other 54.3 %
+            i<30     antihelion 38.8 %  helion 0.1 %  apex 0.0 %  N toroidal 0.0 %  S toroidal 0.0 %  other 61.0 %
+            30<i<90  antihelion 4.7 %  helion 0.1 %  apex 0.1 %  N toroidal 17.1 %  S toroidal 12.2 %  other 65.9 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 47.3 %  N toroidal 8.7 %  S toroidal 4.8 %  other 39.2 %
+            i<30     D*(5000) 0.0321  of D_SH^2: q 16 %  e 26 %  inclination 34 %  perihelion 23 %  difference in solar longitude: median 1.3, 90th pct 4.1 deg
+            30<i<90  D*(5000) 0.0518  of D_SH^2: q 3 %  e 21 %  inclination 55 %  perihelion 22 %  difference in solar longitude: median 1.2, 90th pct 2.5 deg
+            i>90     D*(5000) 0.0577  of D_SH^2: q 8 %  e 22 %  inclination 45 %  perihelion 25 %  difference in solar longitude: median 1.4, 90th pct 5.4 deg
+  antihelion N <= 50000 alpha 0.282 +- 0.003  k 3.54 (3.47-3.61)  generator alpha 0.270 | D*(2000) 0.0273 | generator / observed: 500:+3.6% 1000:+4.3% 2000:+12.7% 5000:+7.4% 10000:+11.1% 20000:+9.9% 50000:+10.2%
+  apex       N <= 50000 alpha 0.269 +- 0.003  k 3.72 (3.64-3.81)  generator alpha 0.275 | D*(2000) 0.0604 | generator / observed: 500:+8.5% 1000:-0.1% 2000:+4.0% 5000:+3.0% 10000:+3.6% 20000:+2.9% 50000:+1.6%
+  N toroidal N <= 20000 alpha 0.283 +- 0.005  k 3.54 (3.42-3.67)  generator alpha 0.272 | D*(2000) 0.0379 | generator / observed: 500:+8.6% 1000:+8.0% 2000:+8.4% 5000:+9.6% 10000:+11.4% 20000:+12.9%
+  S toroidal N <= 10000 alpha 0.271 +- 0.005  k 3.70 (3.56-3.84)  generator alpha 0.290 | D*(2000) 0.0442 | generator / observed: 500:+4.2% 1000:+10.6% 2000:+6.7% 5000:+0.7% 10000:+1.9%
+
+sources_gmn2025.json
+  observed  fractions: antihelion 17.6 %  helion 0.1 %  apex 16.5 %  N toroidal 7.2 %  S toroidal 3.8 %  other 54.9 %
+            i<30     antihelion 38.4 %  helion 0.1 %  apex 0.0 %  N toroidal 0.0 %  S toroidal 0.0 %  other 61.4 %
+            30<i<90  antihelion 4.6 %  helion 0.1 %  apex 0.0 %  N toroidal 18.1 %  S toroidal 10.1 %  other 67.0 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 48.0 %  N toroidal 9.0 %  S toroidal 4.3 %  other 38.8 %
+            i<30     D*(5000) 0.0294  of D_SH^2: q 20 %  e 22 %  inclination 34 %  perihelion 25 %  difference in solar longitude: median 1.3, 90th pct 3.8 deg
+            30<i<90  D*(5000) 0.0478  of D_SH^2: q 3 %  e 23 %  inclination 47 %  perihelion 27 %  difference in solar longitude: median 1.0, 90th pct 2.8 deg
+            i>90     D*(5000) 0.0582  of D_SH^2: q 11 %  e 29 %  inclination 42 %  perihelion 19 %  difference in solar longitude: median 1.8, 90th pct 4.9 deg
+  synthetic fractions: antihelion 17.4 %  helion 0.1 %  apex 16.4 %  N toroidal 7.2 %  S toroidal 3.7 %  other 55.2 %
+            i<30     antihelion 37.9 %  helion 0.1 %  apex 0.0 %  N toroidal 0.0 %  S toroidal 0.0 %  other 61.9 %
+            30<i<90  antihelion 4.7 %  helion 0.1 %  apex 0.0 %  N toroidal 18.2 %  S toroidal 9.9 %  other 67.1 %
+            i>90     antihelion 0.0 %  helion 0.0 %  apex 48.0 %  N toroidal 9.0 %  S toroidal 4.1 %  other 38.8 %
+            i<30     D*(5000) 0.0306  of D_SH^2: q 17 %  e 25 %  inclination 34 %  perihelion 24 %  difference in solar longitude: median 1.3, 90th pct 3.4 deg
+            30<i<90  D*(5000) 0.0545  of D_SH^2: q 3 %  e 23 %  inclination 49 %  perihelion 25 %  difference in solar longitude: median 1.1, 90th pct 3.1 deg
+            i>90     D*(5000) 0.0621  of D_SH^2: q 8 %  e 24 %  inclination 42 %  perihelion 26 %  difference in solar longitude: median 1.6, 90th pct 4.7 deg
+  antihelion N <= 50000 alpha 0.288 +- 0.004  k 3.48 (3.39-3.56)  generator alpha 0.276 | D*(2000) 0.0262 | generator / observed: 500:+6.1% 1000:+11.7% 2000:+11.1% 5000:+13.6% 10000:+12.4% 20000:+13.9% 50000:+13.1%
+  apex       N <= 50000 alpha 0.268 +- 0.003  k 3.74 (3.66-3.81)  generator alpha 0.268 | D*(2000) 0.0620 | generator / observed: 500:+2.3% 1000:+3.3% 2000:+2.6% 5000:+1.5% 10000:+3.5% 20000:+2.2% 50000:+2.2%
+  N toroidal N <= 20000 alpha 0.277 +- 0.004  k 3.61 (3.50-3.72)  generator alpha 0.273 | D*(2000) 0.0421 | generator / observed: 500:+7.9% 1000:+5.6% 2000:+9.9% 5000:+11.2% 10000:+8.1% 20000:+8.1%
+  S toroidal N <= 20000 alpha 0.272 +- 0.004  k 3.68 (3.57-3.80)  generator alpha 0.280 | D*(2000) 0.0494 | generator / observed: 500:+5.4% 1000:+4.3% 2000:+3.8% 5000:+2.7% 10000:+4.1%
+
+sourcesspeeds.json: median v_g / |V| per partition; retrograde fraction per source; i < 30 outside the sources
+  cams     i<30 0.55 30<i<90 1.00 i>90 1.59 | antihelion 0 % helion 0 % apex 100 % N toroidal 45 % S toroidal 72 % | 22.3 %
+  gmn2023  i<30 0.52 30<i<90 0.97 i>90 1.57 | antihelion 0 % helion 0 % apex 100 % N toroidal 44 % S toroidal 39 % | 23.5 %
+  gmn2024  i<30 0.52 30<i<90 0.98 i>90 1.56 | antihelion 0 % helion 0 % apex 100 % N toroidal 44 % S toroidal 39 % | 25.1 %
+  gmn2025  i<30 0.52 30<i<90 0.97 i>90 1.56 | antihelion 0 % helion 0 % apex 100 % N toroidal 43 % S toroidal 39 % | 26.4 %
+
+sourcesmask_cams.json: synthetic / observed - 1 (masked fraction observed / synthetic)
+  none         antihelion (0.0% / 0.0%) 2000:+3.7% 5000:+2.6%
+  none         apex       (0.0% / 0.0%) 2000:+0.7% 5000:+0.3% 10000:-0.6%
+  none         N toroidal (0.0% / 0.0%) 2000:-5.9%
+  real         antihelion (12.8% / 10.3%) 2000:-0.5% 5000:-3.6%
+  real         apex       (8.8% / 7.0%) 2000:-2.0% 5000:-2.0% 10000:-2.7%
+  real         N toroidal (6.5% / 5.2%) 2000:-10.1%
+  placebo+120  antihelion (7.9% / 7.6%) 2000:+4.2% 5000:+1.9%
+  placebo+120  apex       (4.6% / 4.4%) 2000:+1.1% 5000:-0.6% 10000:-2.0%
+  placebo+120  N toroidal (2.6% / 3.1%) 2000:-5.5%
+  placebo+240  antihelion (7.6% / 7.5%) 2000:+4.4% 5000:+1.0%
+  placebo+240  apex       (4.8% / 4.6%) 2000:+0.9% 5000:-1.2% 10000:-0.4%
+  placebo+240  N toroidal (2.3% / 2.5%) 2000:-7.8%
+
+sourcesmask_gmn2023.json: synthetic / observed - 1 (masked fraction observed / synthetic)
+  none         antihelion (0.0% / 0.0%) 2000:+9.9% 5000:+9.4% 10000:+8.9%
+  none         apex       (0.0% / 0.0%) 2000:+4.4% 5000:+3.7% 10000:+5.9%
+  none         N toroidal (0.0% / 0.0%) 2000:+8.3% 5000:+7.6% 10000:+5.6%
+  none         S toroidal (0.0% / 0.0%) 2000:+13.9% 5000:+13.5%
+  real         antihelion (15.0% / 14.1%) 2000:-1.3% 5000:+0.1% 10000:-4.6%
+  real         apex       (8.2% / 7.8%) 2000:-1.2% 5000:+1.2% 10000:-0.3%
+  real         N toroidal (6.3% / 7.2%) 2000:+5.4% 5000:+1.3% 10000:+0.9%
+  real         S toroidal (5.7% / 5.7%) 2000:+14.1% 5000:+12.2%
+  placebo+120  antihelion (7.4% / 7.5%) 2000:+9.7% 5000:+9.3% 10000:+6.4%
+  placebo+120  apex       (4.0% / 4.1%) 2000:+2.2% 5000:+3.9% 10000:+4.8%
+  placebo+120  N toroidal (3.0% / 3.0%) 2000:+5.8% 5000:+7.7% 10000:+10.0%
+  placebo+120  S toroidal (2.5% / 2.7%) 2000:+15.7% 5000:+14.0%
+  placebo+240  antihelion (8.2% / 7.9%) 2000:+12.6% 5000:+9.8% 10000:+10.6%
+  placebo+240  apex       (7.2% / 6.7%) 2000:+3.9% 5000:-1.2% 10000:+3.7%
+  placebo+240  N toroidal (2.9% / 3.1%) 2000:+9.1% 5000:+5.7% 10000:+7.1%
+  placebo+240  S toroidal (2.2% / 2.3%) 2000:+16.8% 5000:+11.1%
+
+sourcesmask_gmn2024.json: synthetic / observed - 1 (masked fraction observed / synthetic)
+  none         antihelion (0.0% / 0.0%) 2000:+11.0% 5000:+6.7% 10000:+8.1%
+  none         apex       (0.0% / 0.0%) 2000:+1.8% 5000:+2.9% 10000:+2.7%
+  none         N toroidal (0.0% / 0.0%) 2000:+10.4% 5000:+14.3% 10000:+11.6%
+  none         S toroidal (0.0% / 0.0%) 2000:+7.0% 5000:+5.0% 10000:+3.3%
+  real         antihelion (12.9% / 12.2%) 2000:+3.5% 5000:+0.5% 10000:+2.4%
+  real         apex       (8.0% / 7.4%) 2000:-0.8% 5000:-4.0% 10000:-0.6%
+  real         N toroidal (8.3% / 8.7%) 2000:+6.1% 5000:+6.2% 10000:+4.6%
+  real         S toroidal (5.7% / 5.4%) 2000:+4.0% 5000:+4.4% 10000:-1.0%
+  placebo+120  antihelion (7.4% / 7.1%) 2000:+10.1% 5000:+13.4% 10000:+8.0%
+  placebo+120  apex       (4.6% / 4.8%) 2000:+3.8% 5000:+2.8% 10000:+0.8%
+  placebo+120  N toroidal (2.9% / 2.9%) 2000:+12.4% 5000:+14.1% 10000:+14.6%
+  placebo+120  S toroidal (2.6% / 2.8%) 2000:+7.1% 5000:+4.7% 10000:+3.6%
+  placebo+240  antihelion (9.7% / 9.6%) 2000:+6.3% 5000:+7.8% 10000:+7.2%
+  placebo+240  apex       (6.9% / 6.6%) 2000:+1.2% 5000:+6.4% 10000:+0.8%
+  placebo+240  N toroidal (2.7% / 3.0%) 2000:+15.7% 5000:+11.8% 10000:+12.2%
+  placebo+240  S toroidal (1.9% / 1.8%) 2000:+6.8% 5000:+9.7% 10000:+4.6%
+
+sourcesmask_gmn2025.json: synthetic / observed - 1 (masked fraction observed / synthetic)
+  none         antihelion (0.0% / 0.0%) 2000:+12.9% 5000:+16.7% 10000:+11.8%
+  none         apex       (0.0% / 0.0%) 2000:+2.3% 5000:+5.2% 10000:+1.3%
+  none         N toroidal (0.0% / 0.0%) 2000:+8.9% 5000:+5.0% 10000:+9.6%
+  none         S toroidal (0.0% / 0.0%) 2000:+3.2% 5000:+1.5% 10000:+4.3%
+  real         antihelion (13.9% / 13.1%) 2000:+2.5% 5000:+3.8% 10000:+0.4%
+  real         apex       (8.2% / 7.6%) 2000:-0.9% 5000:+1.2% 10000:+0.3%
+  real         N toroidal (7.2% / 7.6%) 2000:+4.9% 5000:+5.3% 10000:+1.5%
+  real         S toroidal (5.6% / 5.6%) 2000:+1.7% 5000:-0.8% 10000:-1.9%
+  placebo+120  antihelion (7.7% / 7.5%) 2000:+10.7% 5000:+15.1% 10000:+7.3%
+  placebo+120  apex       (4.4% / 4.4%) 2000:+4.0% 5000:+3.2% 10000:+4.5%
+  placebo+120  N toroidal (3.1% / 3.1%) 2000:+10.7% 5000:+10.1% 10000:+6.9%
+  placebo+120  S toroidal (2.4% / 2.4%) 2000:+3.5% 5000:+8.5% 10000:+3.7%
+  placebo+240  antihelion (9.3% / 9.1%) 2000:+10.6% 5000:+9.7% 10000:+12.0%
+  placebo+240  apex       (6.9% / 6.6%) 2000:+2.2% 5000:+4.0% 10000:+0.6%
+  placebo+240  N toroidal (2.8% / 2.9%) 2000:+7.7% 5000:+9.3% 10000:+6.8%
+  placebo+240  S toroidal (2.3% / 2.3%) 2000:+4.4% 5000:+2.9% 10000:+4.1%
