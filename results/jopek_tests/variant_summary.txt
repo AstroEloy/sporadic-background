@@ -1,0 +1,16 @@
+=== vera fitted on CAMSA, compared with CAMSA
+  failed: {'q to 1.068': [], 'q to 1.0167': []}
+  secondary, compared with CAMSB: failed {'q to 1.068': 4, 'q to 1.0167': 4}
+  R = 0.927 (0.924-0.931); D* bias against CAMSB -1.1% (-2.7 to +0.0%), 5 samples
+=== veraew fitted on CAMSA, compared with CAMSA
+  failed: {'q to 1.068': [], 'q to 1.0167': []}
+  secondary, compared with CAMSB: failed {'q to 1.068': 6, 'q to 1.0167': 6}
+  R = 0.926 (0.921-0.929); D* bias against CAMSB -1.5% (-2.5 to -0.0%), 5 samples
+=== vera fitted on CAMSB, compared with CAMSB
+  failed: {'q to 1.068': ['chi1 q'], 'q to 1.0167': []}
+  secondary, compared with CAMSA: failed {'q to 1.068': 6, 'q to 1.0167': 6}
+  R = 0.930 (0.922-0.934); D* bias against CAMSA -1.6% (-3.4 to -0.5%), 5 samples
+=== veraew fitted on CAMSB, compared with CAMSB
+  failed: {'q to 1.068': [], 'q to 1.0167': []}
+  secondary, compared with CAMSA: failed {'q to 1.068': 5, 'q to 1.0167': 4}
+  R = 0.929 (0.921-0.933); D* bias against CAMSA -2.3% (-3.6 to -0.9%), 5 samples
