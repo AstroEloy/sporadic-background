@@ -1,0 +1,32 @@
+GMN 2021 (primary, 20 evaluations): P1 True  P2 True  P3 True  ->  meets the criteria   [VERA: meets them]
+    dstar4000 i<30     +2.3%  CI95 [+1.4, +3.2]%  ok     VERA +2.7%
+    dstar4000 30<i<90  +0.9%  CI95 [-0.1, +1.8]%  ok     VERA +1.5%
+    dstar4000 i>90     +6.2%  CI95 [+4.9, +7.4]%  ok     VERA +6.0%
+    dstar_n i<30       +3.0%  CI95 [+2.2, +3.8]%  ok     VERA +3.0%
+    dstar_n 30<i<90    +0.4%  CI95 [-0.7, +1.5]%  ok     VERA +0.4%
+    dstar_n i>90       +5.8%  CI95 [+4.8, +6.8]%  ok     VERA +5.8%
+    memorisation 0.912 (min 0.896), close 6.8%, joint pass 100%   VERA 0.914 (min 0.896), 6.8%, 100%
+    variant marginal failures: q 0%  e 0%  i 5%  node 5%  w 5%  vg 0%  inva 0%  (C1a' ok)  nodes min 1.0000
+    VERA    marginal failures: q 0%  e 0%  i 5%  node 10%  w 10%  vg 0%  inva 0%  (C1a' ok)  nodes min 1.0000
+GMN 2022 (primary, 20 evaluations): P1 True  P2 True  P3 True  ->  meets the criteria   [VERA: meets them]
+    dstar4000 i<30     +3.6%  CI95 [+2.0, +5.1]%  ok     VERA +3.6%
+    dstar4000 30<i<90  -2.7%  CI95 [-3.9, -1.6]%  ok     VERA -2.5%
+    dstar4000 i>90     +3.7%  CI95 [+2.4, +4.9]%  ok     VERA +3.7%
+    dstar_n i<30       +4.0%  CI95 [+2.9, +5.2]%  ok     VERA +4.0%
+    dstar_n 30<i<90    -3.3%  CI95 [-4.7, -2.0]%  ok     VERA -3.3%
+    dstar_n i>90       +3.5%  CI95 [+2.2, +4.7]%  ok     VERA +3.8%
+    memorisation 0.915 (min 0.899), close 7.0%, joint pass 95%   VERA 0.916 (min 0.899), 7.0%, 95%
+    variant marginal failures: q 5%  e 5%  i 0%  node 5%  w 5%  vg 10%  inva 5%  (C1a' ok)  nodes min 1.0000
+    VERA    marginal failures: q 5%  e 10%  i 0%  node 5%  w 5%  vg 10%  inva 5%  (C1a' ok)  nodes min 1.0000
+    scale: FAILS  {'memorisation': 0.924, 'dstar': [1.018, 0.989, 1.106, 1.04, 0.989, 1.078]}   VERA: ok {'memorisation': 0.925, 'dstar': [1.048, 1.024, 1.085, 1.027, 0.999, 1.094]}
+    double: ok  {'ratios': {'all': 1.0, 'i<30': 1.046, '30<i<90': 0.98, 'i>90': 1.028}}   VERA: ok {'ratios': {'all': 1.0, 'i<30': 1.042, '30<i<90': 0.965, 'i>90': 1.034}}
+GMN 2020 (secondary, 20 evaluations): P1 True  P2 True  P3 True  ->  meets the criteria   [VERA: meets them]
+    dstar4000 i<30     +2.0%  CI95 [+0.9, +3.1]%  ok     VERA +2.2%
+    dstar4000 30<i<90  -0.0%  CI95 [-1.7, +1.6]%  ok     VERA +0.3%
+    dstar4000 i>90     +6.2%  CI95 [+5.0, +7.4]%  ok     VERA +6.1%
+    dstar_n i<30       +3.0%  CI95 [+1.8, +4.2]%  ok     VERA +3.1%
+    dstar_n 30<i<90    +0.2%  CI95 [-1.4, +1.8]%  ok     VERA +0.5%
+    dstar_n i>90       +4.6%  CI95 [+3.5, +5.6]%  ok     VERA +4.6%
+    memorisation 0.918 (min 0.907), close 7.0%, joint pass 100%   VERA 0.918 (min 0.906), 7.0%, 95%
+    variant marginal failures: q 0%  e 5%  i 5%  node 15%  w 0%  vg 5%  inva 5%  (C1a' ok)  nodes min 1.0000
+    VERA    marginal failures: q 0%  e 10%  i 5%  node 15%  w 5%  vg 0%  inva 5%  (C1a' ok)  nodes min 1.0000
