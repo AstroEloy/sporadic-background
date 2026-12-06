@@ -50,7 +50,7 @@ def main():
     ax.hist(ab, bins, weights=w, color=E.OBS, alpha=0.45, lw=0,
             label="comparison subsample (observed): $R$ = 1, $f_5$ = 5 %")
     ax.hist(sb, bins, weights=w, histtype="step", color=E.BLUE, lw=1.3,
-            label="this work: $R$ = %.2f, $f_5$ = %.0f %%" % (r_s, 100 * f_s))
+            label="VERA: $R$ = %.2f, $f_5$ = %.0f %%" % (r_s, 100 * f_s))
     ax.hist(pb, bins, weights=w, histtype="step", color=E.ORANGE, lw=1.3,
             label="PERT (near-copies): $R$ = %.2f, $f_5$ = %.0f %%" % (r_p, 100 * f_p))
     top = ax.get_ylim()[1] * 1.06

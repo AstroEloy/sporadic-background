@@ -40,11 +40,13 @@ def load(name):
 
 
 def law():
+    """Table 4: D*_0 = D*(N_0 = 5000) and alpha of the observed thresholds, under each function."""
     for cat in CATS:
         r = load("law_%s.json" % cat)
-        for b in V.BANDS:
-            c = r["D_SH"]["observed"]["curve"][b]
-            print("%-8s %-8s D*(5000) = %.4f  alpha = %.3f" % (cat, b, c["5000"]["mean"], T.fit_law(c)["alpha"]))
+        for f in FUNCS:
+            for b in V.BANDS:
+                c = r[f]["observed"]["curve"][b]
+                print("%-8s %-6s %-8s D*(5000) = %.4f  alpha = %.3f" % (cat, f, b, c["5000"]["mean"], T.fit_law(c)["alpha"]))
         print("%-8s retrograde / near-ecliptic D*(5000): " % cat + "  ".join(
             "%s %.2f" % (f, r[f]["observed"]["curve"]["i>90"]["5000"]["mean"]
                          / r[f]["observed"]["curve"]["i<30"]["5000"]["mean"]) for f in FUNCS))
@@ -62,8 +64,8 @@ def compare():
     for cat in ("cams", "gmn2023"):
         print(cat)
         _row("this work", load("round2_%s_0-20.json" % cat))
-        for g in ("seed-based", "kdns", "element-kde", "shober", "shober-isj", "sol-shift", "sol-shift-big",
-                  "sol-perm", "sol-uniform"):
+        for g in ("seed-based", "kdns", "element-kde", "shober", "shober-isj", "jopek-me4", "sol-shift",
+                  "sol-shift-big", "sol-perm", "sol-uniform"):
             if os.path.exists(os.path.join(C.RESULTS, "compare_%s_%s_0-20.json" % (cat, g))):
                 _row(g, load("compare_%s_%s_0-20.json" % (cat, g)))
 

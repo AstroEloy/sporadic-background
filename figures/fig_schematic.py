@@ -35,6 +35,8 @@ import style as E
 
 E.use_repo()
 import common as C                          # noqa: E402
+import matplotlib as mpl                    # noqa: E402
+import matplotlib.patheffects                # noqa: E402,F401
 import matplotlib.pyplot as plt             # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch   # noqa: E402
 from sporadic_bg import generator as GEN    # noqa: E402
@@ -45,29 +47,29 @@ PATH_CAT = "gmn2023"            # whole-catalogue model whose width path is draw
 
 STEPS = [
     ("1  Representation",
-     "$\\mathbf{V}$: heliocentric velocity\n"
-     "direction $\\mathbf{d}=\\mathbf{V}/|\\mathbf{V}|$\n"
-     "energy $s=\\mathrm{logit}(|\\mathbf{V}|^2/V_\\mathrm{esc}^2)$\n"
-     "every $(\\mathbf{d}, s)$ crosses\n"
-     "the Earth's orbit"),
+     "velocity $\\mathbf{V}$ at the Earth:\n"
+     "direction $\\mathbf{d}$ (on a sphere)\n"
+     "and energy $s$ (from $|\\mathbf{V}|$);\n"
+     "every $(\\mathbf{d}, s)$ gives an orbit\n"
+     "that meets the Earth's orbit"),
     ("2  Adaptive kernels",
-     "vMF on $\\mathbf{d}$: $h_d\\,\\lambda_j$\n"
-     "Gaussian on $s$: $h_s\\,\\sigma_s\\,\\lambda_j$\n"
-     "$\\lambda_j=(f_j/g)^{-\\gamma}$ (Abramson)\n"
-     "narrow where the orbits\n"
-     "are dense"),
+     "one kernel per orbit: von\n"
+     "Mises\u2013Fisher on $\\mathbf{d}$ (a\n"
+     "Gaussian on the sphere)\n"
+     "times a Gaussian in $s$;\n"
+     "narrow where orbits are dense"),
     ("3  Bandwidths",
-     "$(h_d, h_s, \\gamma)$ by 5-fold\n"
-     "held-out likelihood, then\n"
-     "$h_d \\times 1.05^m$ until the\n"
-     "internal $R$ reaches $\\tau=$\n"
-     "0.90 (0.92 above 60 000)"),
+     "by cross-validation; then\n"
+     "$h_d$ grows in steps of 5%\n"
+     "until the internal $R$\n"
+     "reaches $\\tau$ = 0.90\n"
+     "(0.92 above 60 000 orbits)"),
     ("4  Generation",
-     "move orbit $j$ in its kernel,\n"
-     "jitter its date by $0.5^\\circ$,\n"
-     "weight $20n$ (\u2265\u20092\u00d710$^5$) orbits\n"
-     "to the 7 marginals, keep $n$\n"
-     "without replacement"),
+     "draw from the kernel of a\n"
+     "random catalogue orbit, shift\n"
+     "its date by $\\sim$$0.5^\\circ$, reweight\n"
+     "the pool to the catalogue's\n"
+     "1D distributions, and sample"),
 ]
 
 
@@ -159,19 +161,29 @@ def main():
     ax = fig.add_subplot(bot[0, 0], projection="hammer")
     j = rng.choice(len(base.D), 12000, replace=False)
     lon, lat = hammer_ll(base.D[j])
-    sc = ax.scatter(lon, lat, c=base.S[j], s=0.6, cmap="Blues", vmin=np.percentile(base.S, 2),
+    cmap = mpl.colors.ListedColormap(plt.cm.Blues(np.linspace(0.3, 1.0, 256)))     # white is left for no orbits
+    sc = ax.scatter(lon, lat, c=base.S[j], s=0.6, cmap=cmap, vmin=np.percentile(base.S, 2),
                     vmax=np.percentile(base.S, 98), lw=0, rasterized=True)
     ax.set_xticks([])
     ax.set_yticks([])
     ax.grid(color=GRID, lw=0.4)
+    ax.plot(np.linspace(-np.pi, np.pi, 200), np.zeros(200), color=MUTED, lw=0.6)          # the ecliptic plane
+    # sources, placed at the median direction of the CAMS orbits whose radiants lie in the regions of
+    # scripts/sources.py (antihelion lon +51, apex near +-180, north toroidal lat -71; helion: 77 orbits)
+    lab = dict(fontsize=5.8, ha="center", va="center", color=INK,
+               path_effects=[mpl.patheffects.withStroke(linewidth=1.6, foreground="white")])
+    ax.text(np.radians(52), np.radians(24), "antihelion", **lab)
+    ax.text(np.radians(152), np.radians(-22), "apex", **lab)
+    ax.text(np.radians(0), np.radians(-63), "toroidal (N)", **lab)
+    ax.text(np.radians(-78), np.radians(11), "helion", **dict(lab, color=MUTED))
     fig.canvas.draw()
     p = ax.get_position()
     ax.set_position([p.x0, TOP - p.height - 0.02, p.width, p.height])     # maps hang from the top
-    panel_title(fig, ax, "CAMS: $\\mathbf{d}$, colour $s$", TITLE_Y)
+    panel_title(fig, ax, "CAMS: directions $\\mathbf{d}$", TITLE_Y)
     p = ax.get_position()
     cax = fig.add_axes([p.x0 + 0.1 * p.width, p.y0 - 0.075, 0.8 * p.width, 0.027])
     cb = fig.colorbar(sc, cax=cax, orientation="horizontal")
-    cb.set_label("$s$ (high: near-parabolic)", fontsize=7.5, labelpad=1.5)
+    cb.set_label("energy $s$ (high: near-parabolic)", fontsize=7.5, labelpad=1.5)
     cb.ax.tick_params(labelsize=7.2, length=2)
     cb.outline.set_linewidth(0.4)
     MAP_BOTTOM = p.y0
@@ -215,8 +227,8 @@ def main():
                 fontsize=7.5, va="top", linespacing=1.2)
     ax.annotate("chosen", (hd[-1], mem[-1]), xytext=(-6, 3), textcoords="offset points",
                 fontsize=7.5, ha="right", va="bottom")
-    ax.set_xlabel("$h_d$ (rad)", fontsize=8, labelpad=2)
-    ax.set_ylabel("internal $R$", fontsize=8, labelpad=2)
+    ax.set_xlabel("angular bandwidth $h_d$ (rad)", fontsize=8, labelpad=2)
+    ax.set_ylabel("internal ratio $R_\\mathrm{int}$", fontsize=8, labelpad=2)
     ax.set_xticks([0.040, 0.042, 0.044])
     ax.set_xlim(hd[0] - 0.15 * (hd[-1] - hd[0]), hd[-1] + 0.15 * (hd[-1] - hd[0]))
     ax.set_yticks([0.89, 0.90, 0.91, 0.92, 0.93, 0.94])
@@ -240,7 +252,7 @@ def main():
     d_rak = 100 * (F(raked.e.to_numpy(float)) - ref)
     ax.fill_between(x, -noise, noise, color=GRID, alpha=0.7, lw=0, label="sampling noise")
     ax.axhline(0, color=MUTED, lw=0.6)
-    ax.plot(x, d_raw, color=ORANGE, lw=1.1, label="density alone")
+    ax.plot(x, d_raw, color=ORANGE, lw=1.1, label="before calibration")
     ax.plot(x, d_rak, color=BLUE, lw=1.1, label="after calibration")
     ax.set_xlabel("$e$", fontsize=8, labelpad=2)
     ax.set_ylabel("CDF difference (%)", fontsize=8, labelpad=2)

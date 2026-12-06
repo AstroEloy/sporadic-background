@@ -8,8 +8,9 @@ half (20 independent splits; CAMS and GMN 2023).
      training orbits as an independent sample; 0 = copies)
   y  chi-square of the omega-q histogram against the held-out half, in units
      of its value for two real halves
-Data: results/round2_<cat>_0-20.json (this work) and
-results/compare_<cat>_<generator>_0-20.json (the others). Of the solar-longitude
+Data: results/round2_<cat>_0-20.json (VERA) and
+results/compare_<cat>_<generator>_0-20.json (the others, ME4 of Jopek 2021
+included). Of the solar-longitude
 nulls only the plain shift (sol-shift) is drawn: it is the clean one (the e < 1
 filter of nulls.py removes 3-4 % of the orbits of the other variants and
 0.6-0.7 % of this one, RESULTADO_F3). Set NULLS = () to leave it out.
@@ -19,8 +20,9 @@ family is run over its own smoothing scale; every point is one scale, the mean
 of 3 splits, at its memorisation and its largest |bias of D*(N)| over the
 three inclination bands (mean bias over the splits, then the largest of the
 three in absolute value). The generator is swept in tau (0, 0.85, 0.90, 0.95,
-1); alpha = 0 (fixed kernels, tau = 0.90) is a point of its own. The dashed
-line is memorisation = 0.90.
+1); alpha = 0 (fixed kernels, tau = 0.90) is a point of its own. ME4 has no
+smoothing scale: it is one point, the mean of the same three splits (k0-k2) of
+results/compare_<cat>_jopek-me4_0-20.json. The dashed line is memorisation = 0.90.
 """
 import glob
 import os
@@ -32,12 +34,15 @@ import style as E
 import matplotlib.pyplot as plt     # noqa: E402
 
 PANELS = [("cams", "CAMS"), ("gmn2023", "GMN 2023")]
-GENS = [("this work", "round2_%s_0-20.json", "this work", E.BLUE, "o"),
+GENS = [("this work", "round2_%s_0-20.json", "VERA", E.BLUE, "o"),
         ("seed-based", "compare_%s_seed-based_0-20.json", "PERT", E.ORANGE, "s"),
         ("element-kde", "compare_%s_element-kde_0-20.json", "KDE-el", E.GREEN, "^"),
-        ("kdns", "compare_%s_kdns_0-20.json", "KDns (Vida et al.)", E.PURPLE, "D"),
+        ("kdns", "compare_%s_kdns_0-20.json", "KDns (Vida et al. 2017)", E.PURPLE, "D"),
         ("shober", "compare_%s_shober_0-20.json", "KDE-geo (Shober 2026), Silverman scale", E.PINK, "v"),
-        ("shober-isj", "compare_%s_shober-isj_0-20.json", "KDE-geo, ISJ bandwidths", E.DKGREEN, "P")]
+        ("shober-isj", "compare_%s_shober-isj_0-20.json", "KDE-geo, ISJ bandwidths", E.DKGREEN, "P"),
+        ("jopek-me4", "compare_%s_jopek-me4_0-20.json", "ME4 (Jopek 2021)", E.AMBER, "h")]
+ME4 = "compare_%s_jopek-me4_0-20.json"
+FRONTIER_SPLITS = ("k0", "k1", "k2")     # the splits of results/frontier_<cat>_0-3.json
 NULLS = [("sol-shift", "compare_%s_sol-shift_0-20.json", r"solar longitude shifted by 10$^\circ$–30$^\circ$", E.MUTED, "X")]
 # frontier families: (family in frontier.py, colour, marker, how its scale is written)
 FAMILIES = [("generator", E.BLUE, "o", "tau"),
@@ -45,7 +50,7 @@ FAMILIES = [("generator", E.BLUE, "o", "tau"),
             ("element-kde", E.GREEN, "^", "x"),
             ("shober", E.PINK, "v", "x")]
 MEM_MIN, CHI2_MAX = 0.90, 1.3            # acceptance of the rounds (C2, C1b)
-XLIM = (0, 1.27)
+XLIM = (0, 1.56)
 
 
 def round2(cat):
@@ -110,7 +115,7 @@ def panel_round2(ax, cat):
 # after looking at the figure so that no label touches a line or a marker
 DEFAULT = {"seed-based": (4, -2, "left", "top"), "element-kde": (4, 3, "left", "bottom"),
            "shober": (4, 3, "left", "bottom"), "generator": (5, 0, "left", "center"),
-           "generator a=0": (5, 0, "left", "center")}
+           "generator a=0": (5, 0, "left", "center"), "jopek-me4": (0, -6, "center", "top")}
 LABELS = {("cams", "element-kde", 0.5): (-3, 3, "right", "bottom"),
           ("cams", "element-kde", 1): (0, 5, "center", "bottom"),
           ("cams", "element-kde", 2): (-3, 4, "right", "bottom"),
@@ -178,8 +183,17 @@ def panel_frontier(ax, cat):
     if a0:
         sc, mem, mb, bias, n = a0[0]
         ax.scatter([mem], [mb], s=26, marker="o", facecolor="white", edgecolor=E.BLUE, lw=1.0, zorder=4,
-                   label=r"this work, fixed kernels ($\gamma$ = 0)")
+                   label=r"VERA, fixed kernels ($\gamma$ = 0)")
         place(ax, cat, "generator a=0", sc, (mem, mb), r"$\gamma$ = 0")
+    if os.path.exists(E.result(ME4 % cat)):     # ME4: no scale, one point (mean of the frontier splits)
+        ev = [e for e in E.load_json(ME4 % cat) if e["tag"].split()[1] in FRONTIER_SPLITS]
+        assert len(ev) == len(FRONTIER_SPLITS), ev
+        mem = float(np.mean([e["memorisation"] for e in ev]))
+        bias = [100 * (np.mean([e["dstar_n"][b] for e in ev]) - 1) for b, _ in E.BANDS]
+        mb = max(abs(x) for x in bias)
+        ax.scatter([mem], [mb], s=30, marker="h", color=E.AMBER, edgecolor="white", lw=0.5, zorder=3)
+        place(ax, cat, "jopek-me4", 0, (mem, mb), "ME4")
+        F["jopek-me4"] = [(0, mem, mb, bias, len(ev))]
     ax.set_yscale("log")
     ax.set_ylim(0.9, 80)
     ax.set_yticks([1, 2, 5, 10, 20, 50])
@@ -197,6 +211,7 @@ def main():
         axes[0, k].set_title(title, fontsize=8.5)
         axes[1, k].set_xlabel("nearest-neighbour ratio $R$")
         axes[1, k].set_xlim(*XLIM)
+        axes[1, k].set_xticks([0, 0.25, 0.5, 0.75, 1.0, 1.25])     # none at the right edge, next to the 0 of the next panel
         if k:
             axes[0, k].tick_params(labelleft=False)
             axes[1, k].tick_params(labelleft=False)
@@ -211,7 +226,7 @@ def main():
         ax.text(0.015, 0.975, t, transform=ax.transAxes, ha="left", va="top", fontsize=8.5, weight="bold")
     fig.align_ylabels(axes[:, 0])
     axes[1, 0].plot([], [], "o", ms=7.5, mfc="none", mec=E.INK, mew=0.7,
-                    label=r"ringed: this work as used ($\tau$ = 0.90)")
+                    label=r"ringed: VERA as used ($\tau$ = 0.90)")
     h, l = [], []
     for ax in axes.ravel():
         for hh, ll in zip(*ax.get_legend_handles_labels()):
