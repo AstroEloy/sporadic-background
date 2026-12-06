@@ -1,12 +1,13 @@
 # sporadic-background
 
-Generator of synthetic sporadic meteoroid orbits, and the code of the paper
+VERA, a generator of synthetic sporadic meteoroid orbits, and the code of the paper
 
-> Peña-Asensio, E., *A synthetic sporadic meteoroid background for estimating
-> the probability of chance orbital similarity*, A&A, submitted.
+> Peña-Asensio, E., *A synthetic background of observed sporadic meteoroid
+> orbits for estimating the probability of chance orbital similarity*, A&A,
+> submitted.
 
 The generator is fitted to a sporadic catalogue (CAMS, GMN, or any network
-that gives geocentric radiants and speeds) and produces as many synthetic
+that gives geocentric radiants and velocities) and produces as many synthetic
 orbits as needed, to calibrate association thresholds or to be used as the
 background model of a significance test.
 
@@ -14,13 +15,15 @@ Each orbit is represented by its heliocentric velocity at the Earth, i.e. a
 direction on the unit sphere and an energy `s = ln(2a/r - 1)`, so every
 synthetic orbit is bound and crosses the Earth's orbit. The density is
 estimated with one kernel per catalogue orbit (von Mises-Fisher in direction,
-Gaussian in `s`), adapted to the local density. The bandwidths maximise the
-5-fold held-out likelihood, with a lower limit on the nearest-neighbour ratio
-R: the median distance from the synthetic to the input orbits must be at least
+Gaussian in `s`), adapted to the local density. The bandwidths are chosen by
+five-fold cross-validation (the values that best predict the orbits left out
+of the fit), with a lower limit on the nearest-neighbour ratio R: the median distance from the synthetic to the input orbits must be at least
 0.90 times that of independent observed orbits (0.92 above 60 000 orbits). The
 one-dimensional distributions of q, e, i, Ω, ω, v_g, and 1/a are finally
-calibrated by raking, and no synthetic orbit is a catalogue orbit. The method
-and the tests are described in the paper.
+calibrated by raking, and no synthetic orbit is a catalogue orbit. The name VERA
+stands for the velocity direction and the energy that represent each orbit,
+the limit on R, and the adaptive kernels. The method and the tests are
+described in the paper.
 
 ## Installation
 
@@ -88,7 +91,7 @@ the windows of listed showers.
 If the group is left out of the model (`sample(..., exclude=...)`), or if it is
 tested against a catalogue from which its association window was emptied, as
 happens with the GMN showers, the test is not calibrated (46-53 % of the random
-groups and 31 % of the control windows are significant). Groups returned by a
+groups and 31-32 % of the control windows are significant). Groups returned by a
 search should be compared with those that the same search returns in synthetic
 samples.
 
@@ -136,6 +139,9 @@ with the same inputs and library versions gives the same numbers.
 | `validate.py` | development rounds, scale and double-size tests |
 | `confirm.py` | confirmation on GMN 2020-2022 |
 | `compare.py`, `nulls.py` | other generators (KDns needs `KDNS_DIR`) and solar-longitude nulls |
+| `jopek.py` | method ME4 of Jopek (2021) on the same splits (added in the revision of the paper) |
+| `jopek_tests.py` | the tests of Jopek (2021) as he applied them, on his halves of CAMS (added in the revision; protocol in `results/jopek_tests/`) |
+| `vera_variant.py`, `variant_round2.py`, `variant_confirm.py` | a variant of VERA with equal-width calibration bins, defined after those tests; round 2 and the data of the confirmation with it (post hoc) |
 | `power.py`, `frontier.py` | degraded generators; trade-off between R and the threshold bias |
 | `extra_tests.py`, `joint_widths.py` | other D-functions, seasons, free settings; check of the bandwidth rule |
 | `nightsplit.py` | splits by night and by blocks of solar longitude |

@@ -95,3 +95,83 @@ Nothing is recomputed; `src/`, `confirm.py` and `common.py` do not change. The s
 - **`sources.py` (new):** the threshold, its exponent and the bias of the generator within the antihelion, apex and toroidal sources, the terms of D_SH between nearest neighbours, and the same biases with the windows of the listed showers masked. Within single sources, the thresholds of the generator in GMN are 2–14 % high (3 % or less in the antihelion and apex sources once the windows are masked; +13 % remains in the southern toroidal source of 2023).
 - **Text:** rewritten for style. The days of November 2026 and the number of frozen files are given only here.
 - **Repository:** labels of internal reviews removed from comments and printed lines, package version 3.2.0 (that of the generator, until now 1.1.0), summaries renamed (`RESUMEN_F3`, `F4`, `POSTAUDIT`, `REVISION3` are now `summary_main`, `tests`, `additional`, `significance`), README shortened.
+
+## 2026-12-03, second set of control windows, after a third review of the manuscript
+Nothing in `src/`, `confirm.py` or `common.py` changes, and no earlier result is recomputed.
+
+- **`injection.py placebo gmn2023 240` (new run, same code):** the control windows of the GMN showers shifted by 240 deg, after those shifted by 120 deg. The result was to be reported whatever it was. 198 windows; Test II finds 32 % of them significant at p_up < 0.001 (31 % at 120 deg). Test I finds 1 of 198 (0 of 193 at 120 deg), a window of 73 orbits with K = 226, mu = 172 and p_up = 8.5e-4; one-sided 95 % upper bounds 2.4 and 1.5 %. The fraction of GMN showers that are significant when calibrated to the control windows is 44 % (55 % at 120 deg), so the paper now gives both. The two sets share 1396 of their 13 080 and 14 027 orbits.
+- **Text:** the bias within the sporadic sources is in the abstract; the remark on the interval of P1 is next to the result of the confirmation; the recommendations say that groups returned by a search should be compared with those of the same search in synthetic samples, and that this was not tested; conclusion 7 says that p refers to one group.
+
+## 2026-12-03, shorter body of the manuscript
+Text only. Details of the method and of the tests were moved from the body to the appendices and repetitions were removed; no number or criterion changes. The remark on groups and *p* that the previous entry places in conclusion 7 is now in conclusion 6.
+
+## 2026-12-04, revision by the author
+Nothing in `src/`, `confirm.py`, `common.py`, `compare.py` or `baselines.py` changes, and no earlier result is recomputed.
+
+- **`jopek.py` (new):** method ME4 of Jopek (2021, Appendix A.1), implemented from its description (no code was published), behind the interface of the other generators and run as `compare.py` runs them, on the 20 splits of round 2 of CAMS and GMN 2023 (`compare_<cat>_jopek-me4_0-20.json`). The splits were run in two halves of ten and merged in split order; split 0 of CAMS, run again with `jopek.py`, gives identical results. R = 1.351 (CAMS) and 1.458 (GMN 2023); the joint criterion is met in no evaluation; q and 1/a fail the marginal test in every evaluation, as q did in Jopek (2021); the threshold biases at the size of the partition are +18.9 to +43.3 % (CAMS) and +37.4 to +54.3 % (GMN 2023). Table 3 and Figure 2 include it. `run_all.sh` gains the line that runs it.
+- **`paper_numbers.py law`:** prints the threshold law under every function, so that the values of rho_2 added to Table 4 can be read.
+- **Text:** the generator is named VERA (velocity direction, energy, R limit, adaptive kernels); "speed" is now "velocity"; Figure 1 explains the map of directions; the appendices were merged and shortened; the recommendations are a numbered list. No other number or criterion changes.
+- **Figures:** `fig_schematic.py` (wording of the steps, colour scale, ecliptic and labels of the sources), `fig_frontier.py` (ME4, labels with years), `fig_nn.py` (label).
+
+## 2026-12-04, second revision by the author
+Text and metadata only. No code, result or criterion changes.
+
+- **Title** of the paper: "A synthetic background of observed sporadic meteoroid orbits for estimating the probability of chance orbital similarity", also in `README.md`, `CITATION.cff` and `.zenodo.json`.
+- **Abstract and introduction:** the abstract no longer gives the scale of R, the comparison with the law of Lindblad or the reference to Jopek (2021). The introduction says that VERA reproduces the sporadic background as the network observes it, and attributes the normalisation of R to the data-copying test of Meehan et al. (2020).
+- **Body:** less dense. The labels of the criteria (P1–P3, C1b, C4) appear only in the appendix, and each section of results opens with its physical question and closes with the answer. Details of the catalogues and sources, of the calibration, of the settings of the tests, of the confirmation and of the false-positive counts were moved to the appendices without changing any number.
+- **Comparison with Jopek (2021):** conclusion 3 and Sect. 8.1 now say that his two-dimensional K-S test rejected all the generators he examined, that our joint test uses the same statistics but judges them by their ratio to two independent observed subsamples, with the K-S statistic on 2500 orbits, and that VERA passes it in 90–100 % of the evaluations and is the only generator compared that meets all the criteria. No number changes.
+
+## 2026-12-04, the tests of Jopek (2021) as he applied them
+Added after the confirmation. Nothing in `src/`, `confirm.py`, `common.py`, `compare.py`, `baselines.py` or `jopek.py` changes, and no earlier result is recomputed.
+
+- **Protocol** (`results/jopek_tests/PROTOCOL.md`): written before any sample of VERA was compared with these tests. It fixes his design, his tests and the rule:
+  - design: the 58 029 CAMS orbits in the order of the loader of Vida et al. (2017), split by the parity of their ordinal number into two halves of 29 014 orbits; each generator is fitted on one half and compared with it;
+  - tests: 1D chi^2 and K-S tests of q, e, i, omega and node; chi^2 histogram distance and 2D K-S test of the ten pairs, with 62 bins; NN_N, H_N and OS_N;
+  - rule: median p over five samples of at least 0.05, or median chi^2 distance at most 1.3 times that of the observed halves. The sentence "VERA passes all the tests of Jopek (2021)" may be written only if all 30 tests pass.
+  - An amendment, written after the calibration check and before any sample of VERA was drawn, adds a second binning of q and applies the rule to both halves, because his CAMSA turned out to be our CAMSB.
+- **`jopek_tests.py` (new):** runs the protocol. It was first run from a scratch directory with a copy of the code of Vida et al. (2017). The repository script gives identical statistics (checked on four files). It writes to `results/jopek_tests/` (statistics, `summary.txt`, `posthoc.txt`) and to `models/jopek_tests/` (halves, samples, fits). `run_all.sh` gains the block that runs it.
+- **Calibration:** between the two observed halves, the 1D and 2D K-S probabilities are those of his Tables 3 and 4 (within 0.1 points). His chi^2 distances (Table 4) are reproduced exactly when q is binned up to its largest value (1.0167 au) instead of 1.068 au. With that binning, the 1D chi^2 probabilities differ from his by up to 3.4 points. ME4 and KDns fail as in his paper: q gives p < 1e-8, and the 2D K-S test gives p < 0.01 in 9 (ME4) and 10 (KDns) of the 10 pairs.
+- **Result:** VERA, fitted on either half, passes all the tests except the 1D chi^2 test of q in one half (his design) with his bins of q: median p = 0.033 (0.122 with the bins that reproduce his distances). Under the rule, the sentence is therefore not written; the paper says which test fails.
+- **NN_N and H_N** (D_SH, D_H, rho_1, whole samples): for the observed halves, ME4 and KDns they agree with his Table 5 to within 0.001 and 0.008. Those of VERA differ from those of the input half by less than 2 % (NN_N) and are 0.003-0.016 smaller (H_N); those of ME4 are 15-17 % and 0.15-0.17 larger; those of KDns differ by less than 2 % and 0.03, although KDns fails the other tests.
+- **Post hoc** (not in the protocol): a resampling of the training half passes all 30 chi^2 and K-S tests in his design (1D chi^2 p close to 1, chi^2 distances 0.44-0.51 times the reference), so the design cannot reveal copying. Against the other half, the resampling fails 14-15 of the 30 tests and VERA 4-6.
+- **Text:** conclusion 3, Sect. 8.1 and the cover letter replace the wording of the previous entry ("tests based on the same statistics", "90-100 %") by the result of the replication. New Appendix B.7. Numerical Recipes in C (Press et al. 1992) added to the references.
+
+## 2026-12-04, the cause of the failed test and a variant of VERA (post hoc)
+Nothing in `src/`, `confirm.py`, `common.py`, `compare.py`, `baselines.py` or `jopek.py` changes, and no earlier result is recomputed. The method of the paper remains VERA v3.2.
+
+- **Cause of the one failure of VERA:**
+  - VERA puts 0.3 % of its orbits at q < 0.034 au (80-108 per sample), the observed halves 0.1 % (30 and 41).
+  - The calibration fixes the number of orbits in its first quantile bin of q (q < 0.065 au), but not their distribution within it.
+  - Without the two first bins of q, the median p of the failed test is 0.62.
+  - Without these orbits, D* changes by less than 0.1 %.
+  - The same excess (two to four times the catalogue) is seen in four splits of CAMS and four of GMN 2023.
+- **Variant** (`scripts/vera_variant.py`), defined after this result in `results/jopek_tests/PROTOCOL_variant.md`, before any of its samples was drawn:
+  - the calibration bins of each variable are the union of the 100 quantile bins of VERA and 100 bins of equal width over the range of the catalogue;
+  - the fitted density, widths and dates are those of VERA; nothing was tuned.
+- **Results in the design of Jopek (2021):** `jopek_tests.py gen veraew`, `close` and `variant`.
+  - The variant passes all 30 tests in both halves under both binnings of q.
+  - R = 0.926-0.929 (VERA 0.927-0.930), and D* is 1.5-2.3 % below that of the other observed half (VERA 1.1-1.6 %).
+- **Round 2 with the variant** (`scripts/variant_round2.py`, `results/variant_round2_*`):
+  - It uses the saved fits of round 2 and the same random numbers. The saved VERA fit of split 0 of CAMS, evaluated again, reproduces its stored result exactly.
+  - The variant meets the criteria C1a' to C4 in CAMS and GMN 2023, as VERA does: joint test 100 %, memorisation 0.930 and 0.923 (VERA 0.930 and 0.924).
+  - Its mean threshold biases differ from those of VERA by at most 1.1 points (largest +5.4 %, GMN 2023, i > 90 deg, N = 4000).
+  - In CAMS, its out-of-sample test of e fails in 20 % of the evaluations, the limit of C1a', against 5 % for VERA; the mean K-S distance of e to the test half rises from 0.0079 to 0.0085.
+  - The tests of the package pass (22 passed, 10 skipped), and `src/` and the frozen files are unchanged.
+- **The data of the confirmation, post hoc** (`scripts/variant_confirm.py`, `results/variant_confirm/`):
+  - Pre-registered in PROTOCOL_variant.md, D, on 2026-12-05 at 22:56, before any evaluation of the variant on these data.
+  - It covers the 60 evaluations of the confirmation and the scale and double-size tests of GMN 2022, with the saved fits of VERA and the variant calibration, judged by `confirm.judge` unchanged.
+  - It is not a confirmation, because these data had been opened. `confirm.py` and its results are unchanged.
+  - The saved fits of split 0 of 2020 and of 2022, evaluated again without the variant, reproduce their stored results exactly.
+  - The variant meets P1, P2 and P3 in 2021, 2022 and 2020:
+    - mean threshold biases −3.3 to +6.2 % (VERA −3.3 to +6.1 %), within 0.7 points of those of VERA;
+    - R 0.912–0.918 (VERA 0.914–0.918);
+    - joint tests passed in 95–100 % (VERA 95–100 %);
+    - C1a′ and the nodes met.
+  - Double-size test of GMN 2022: passed, −2.0 to +4.6 % (VERA −3.5 to +4.2 %).
+  - Scale test of GMN 2022, a single evaluation: failed. The threshold for i > 90° at N = 4000 is +10.6 %, against the ±10 % allowed (VERA +8.5 %); the biases span −1.1 to +10.6 % (VERA −0.1 to +9.4 %).
+  - B.7 gives this result, as section D of the protocol allows, and states that the method remains VERA. It also gives, from round 2, the 1–2 % smaller χ² distance of the variant in the ω–q plane.
+- **Text:** B.7 gives the cause and the variant. Sect. 8.1, conclusion 3, the limitations and the cover letter mention both. `run_all.sh` gains step 2c, and the README two rows.
+- **Abstract** (2026-12-05, at the author's request):
+  - The sentence on the biases within single sporadic sources of GMN is replaced by "VERA passes all the tests of Jopek (2021) but one, which a variant with finer calibration bins passes." The removed sentence stays in the conclusions and the body.
+  - "produce orbits that cannot meet the Earth" becomes "may not meet the Earth", since some of these orbits meet it by chance; "groups that contain only sporadic orbits" becomes "groups with only sporadic orbits".
+  - 300 words by the count of the A&A class.

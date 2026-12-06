@@ -40,6 +40,46 @@ for c in cams gmn2023; do
   done
 done
 [ -n "$KDNS_DIR" ] && $P scripts/compare.py cams kdns 0 20
+for c in cams gmn2023; do $P scripts/jopek.py $c 0 20; done      # ME4 of Jopek (2021), added in the revision
+
+# 2b. the tests of Jopek (2021) as he applied them, on his two halves of CAMS (added after the
+# confirmation; needs KDNS_DIR; protocol in results/jopek_tests/PROTOCOL.md; not resumable, so
+# it is skipped once its summary exists)
+if [ -n "$KDNS_DIR" ] && [ ! -f "${SPORADIC_RESULTS:-results}/jopek_tests/summary.txt" ]; then
+  J="$P scripts/jopek_tests.py"
+  $J split
+  $J check2d
+  $J stats camsB A
+  for h in A B; do
+    for g in me4 kdns vera boot; do $J gen $g $h; done
+    $J stats me4_${h}_s0 $h
+    $J stats kdns_${h}_s0 $h
+    for s in 0 1 2 3 4; do
+      for o in A B; do $J stats vera_${h}_s$s $o; $J stats boot_${h}_s$s $o; done
+    done
+  done
+  for n in camsA camsB me4_A_s0 me4_B_s0 kdns_A_s0 kdns_B_s0; do $J nn $n; done
+  for h in B A; do for s in 0 1 2 3 4; do $J nn vera_${h}_s$s; done; done
+  $J nn boot_A_s0
+  $J posthoc
+  $J summary
+fi
+
+# 2c. the variant of VERA with equal-width calibration bins (post hoc; results/jopek_tests/PROTOCOL_variant.md):
+# his tests, R and D* in his design, then round 2 on the saved fits of step 1
+if [ -n "$KDNS_DIR" ] && [ ! -f "${SPORADIC_RESULTS:-results}/jopek_tests/variant_summary.txt" ]; then
+  J="$P scripts/jopek_tests.py"
+  for h in A B; do
+    $J gen veraew $h
+    for s in 0 1 2 3 4; do for o in A B; do $J stats veraew_${h}_s$s $o; done; done
+  done
+  $J close camsB A
+  $J close camsA B
+  for k in veraew vera; do for h in A B; do for s in 0 1 2 3 4; do $J close ${k}_${h}_s$s $h; done; done; done
+  $J variant
+  for c in cams gmn2023; do $P scripts/variant_round2.py run $c 0 20; done
+  $P scripts/variant_round2.py summary > "${SPORADIC_RESULTS:-results}/variant_round2_summary.txt"
+fi
 
 # 3. thresholds under five functions, Jopek's statistics, seasons, sensitivity
 for c in cams gmn2023; do
@@ -68,6 +108,15 @@ $P scripts/confirm.py functions 2022
 $P scripts/confirm.py full 2021
 $P scripts/confirm.py full 2022
 
+# 5b. the variant of VERA on the data of the confirmation, with the saved fits of step 5 (post hoc;
+# results/jopek_tests/PROTOCOL_variant.md, D)
+if [ ! -f "${SPORADIC_RESULTS:-results}/variant_confirm/VERDICT.json" ]; then
+  for y in 2021 2022 2020; do $P scripts/variant_confirm.py eval $y 0 20; done
+  $P scripts/variant_confirm.py scale 2022
+  $P scripts/variant_confirm.py double 2022
+  $P scripts/variant_confirm.py verdict > "${SPORADIC_RESULTS:-results}/variant_confirm/VERDICT.txt"
+fi
+
 # 6. additional analyses
 for y in 2023 2024 2025; do $P scripts/errors.py twins $y; done
 $P scripts/errors.py chance 2019 2020 2021 2022 2023 2024 2025
@@ -93,7 +142,7 @@ $P scripts/transfer.py extrapolate_heldout
 $P scripts/transfer.py years
 $P scripts/transfer.py years_c2st
 for c in gmn2023 gmn2024; do $P scripts/injection.py showers $c; done
-$P scripts/injection.py placebo gmn2023 120
+for s in 120 240; do $P scripts/injection.py placebo gmn2023 $s; done
 for c in gmn2023 gmn2024 gmn2025; do $P scripts/showermask.py run $c; done
 for c in gmn2023 gmn2024; do $P scripts/errors.py cuts $c; done
 for c in cams gmn2023 gmn2024 gmn2025; do $P scripts/sources.py run $c; $P scripts/sources.py mask $c; done
@@ -102,7 +151,7 @@ for c in cams gmn2023 gmn2024 gmn2025; do $P scripts/errors.py tails $c; done
 for c in gmn2023 gmn2024 gmn2025; do $P scripts/errors.py dupeffect $c; done
 
 # 7. summaries
-for s in validate compare extra_tests application power frontier injection nightsplit transfer showermask errors joint_widths sources; do
+for s in validate compare jopek extra_tests application power frontier injection nightsplit transfer showermask errors joint_widths sources; do
   echo "=== $s"; $P scripts/$s.py summary
 done > "${SPORADIC_RESULTS:-results}/SUMMARY.txt" 2>&1
 $P scripts/confirm.py verdict
