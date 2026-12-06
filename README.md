@@ -142,6 +142,7 @@ with the same inputs and library versions gives the same numbers.
 | `jopek.py` | method ME4 of Jopek (2021) on the same splits (added in the revision of the paper) |
 | `jopek_tests.py` | the tests of Jopek (2021) as he applied them, on his halves of CAMS (added in the revision; protocol in `results/jopek_tests/`) |
 | `vera_variant.py`, `variant_round2.py`, `variant_confirm.py` | a variant of VERA with equal-width calibration bins, defined after those tests; round 2 and the data of the confirmation with it (post hoc) |
+| `siblings.py` | synthetic orbits drawn from the same kernel, and how they affect the thresholds (post hoc) |
 | `power.py`, `frontier.py` | degraded generators; trade-off between R and the threshold bias |
 | `extra_tests.py`, `joint_widths.py` | other D-functions, seasons, free settings; check of the bandwidth rule |
 | `nightsplit.py` | splits by night and by blocks of solar longitude |

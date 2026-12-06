@@ -175,3 +175,20 @@ Nothing in `src/`, `confirm.py`, `common.py`, `compare.py`, `baselines.py` or `j
   - The sentence on the biases within single sporadic sources of GMN is replaced by "VERA passes all the tests of Jopek (2021) but one, which a variant with finer calibration bins passes." The removed sentence stays in the conclusions and the body.
   - "produce orbits that cannot meet the Earth" becomes "may not meet the Earth", since some of these orbits meet it by chance; "groups that contain only sporadic orbits" becomes "groups with only sporadic orbits".
   - 300 words by the count of the A&A class.
+
+## 2026-12-06, synthetic orbits drawn from the same kernel (post hoc)
+Nothing in `src/`, `confirm.py`, `common.py`, `compare.py`, `baselines.py` or `jopek.py` changes, and no earlier result is recomputed. The method of the paper remains VERA v3.2.
+
+- **Origin:** after the variant above, the author looked for a generator that would reproduce the thresholds better than VERA, with a protocol and a log of candidates kept outside the repository. No candidate did, and the search was closed the same day without changing the method. One of its diagnostics explains part of the higher thresholds of the scale tests, so it is added here and to the paper.
+- **`siblings.py` (new):**
+  - It draws again the synthetic samples of stored evaluations, with the saved fits and the same random numbers, and keeps the kernel from which each orbit was drawn.
+  - The thresholds are computed as in `validation.evaluate`, and also with the nearest neighbours of each synthetic orbit sought only among orbits drawn from other kernels.
+  - Every stored ratio that it recomputes is reproduced exactly: the 40 splits of round 2 of CAMS and GMN 2023, and split 0, the scale test and the double-size test of GMN 2022.
+  - Results in `results/siblings/`.
+- **Results:**
+  - With as many generated as input orbits, 63 % of the synthetic orbits share their kernel with at least one other orbit of the sample, as expected for draws with replacement. In the double-size test the share is 86 %.
+  - Without the neighbours drawn from the same kernel, the thresholds of round 2 at the size of the partition are on average +4.8 to +11.0 % above the observed ones in CAMS and +12.3 to +13.9 % in GMN 2023. With them, the biases are −4.3 to −0.2 % and +1.1 to +3.5 %, so the difference is 6.6 to 12.6 points.
+  - The generator of the scale test of GMN 2022 (91 659 input orbits) has h_d = 0.055 rad, against 0.072 rad for that of split 0 (29 015). 27 % of its synthetic orbits share a kernel.
+  - Both generators were compared on the comparison subsample of split 0, with five sets of random numbers each. The six thresholds of the scale generator (three partitions, N = 4000 and the size of the partition) are 0.7 to 3.6 points higher, 2.2 on average. Without the neighbours drawn from the same kernel, they are 1.6 to 3.2 points lower.
+  - The search had first compared five sets of the scale generator with the single stored set of split 0, which gave 0.3 to 7 points and 3.5 on average. That comparison is not used.
+- **Text:** a paragraph in Appendix C.1, and a sentence in the limitations saying that the generator is best built from the catalogue to which the thresholds are applied. The abstract does not change. `run_all.sh` gains step 5c, and the README one row.

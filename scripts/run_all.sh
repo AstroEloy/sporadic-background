@@ -117,6 +117,11 @@ if [ ! -f "${SPORADIC_RESULTS:-results}/variant_confirm/VERDICT.json" ]; then
   $P scripts/variant_confirm.py verdict > "${SPORADIC_RESULTS:-results}/variant_confirm/VERDICT.txt"
 fi
 
+# 5c. synthetic orbits drawn from the same kernel (post hoc), with the saved fits of steps 1 and 5
+$P scripts/siblings.py confirm 2022 5
+for c in cams gmn2023; do $P scripts/siblings.py round2 $c 0 20; done
+$P scripts/siblings.py summary > "${SPORADIC_RESULTS:-results}/siblings/summary.txt"
+
 # 6. additional analyses
 for y in 2023 2024 2025; do $P scripts/errors.py twins $y; done
 $P scripts/errors.py chance 2019 2020 2021 2022 2023 2024 2025
