@@ -192,3 +192,13 @@ Nothing in `src/`, `confirm.py`, `common.py`, `compare.py`, `baselines.py` or `j
   - Both generators were compared on the comparison subsample of split 0, with five sets of random numbers each. The six thresholds of the scale generator (three partitions, N = 4000 and the size of the partition) are 0.7 to 3.6 points higher, 2.2 on average. Without the neighbours drawn from the same kernel, they are 1.6 to 3.2 points lower.
   - The search had first compared five sets of the scale generator with the single stored set of split 0, which gave 0.3 to 7 points and 3.5 on average. That comparison is not used.
 - **Text:** a paragraph in Appendix C.1, and a sentence in the limitations saying that the generator is best built from the catalogue to which the thresholds are applied. The abstract does not change. `run_all.sh` gains step 5c, and the README one row.
+
+## 2026-12-07, abstract: the failed test of Jopek (2021)
+At the author's request, the abstract gives the margin of the one test of Jopek (2021) that VERA fails, and its effect on the threshold. No number, script or result changes.
+
+- "VERA passes all the tests of Jopek (2021) but one, which a variant with finer calibration bins passes." becomes "VERA fails only one of the tests of Jopek (2021), narrowly (p = 0.03) and without effect on the threshold."
+  - p is the median over five samples of the χ² test of q in the half where it fails, with the bins of q given in his paper (`results/jopek_tests/summary.txt`). With the bins that reproduce his distances it is 0.12, and in the other half 0.30 and 0.49.
+  - The effect on the threshold is that of the entry of 2026-12-04: without the orbits with q < 0.034 au, D* changes by less than 0.1 %.
+  - The abstract does not call the failure not significant. The rule for passing, fixed before any sample was drawn, has no correction for the number of tests, and the excess of orbits with q < 0.034 au is real.
+- The variant leaves the abstract. It stays in Sect. 8.1, conclusion 3, the limitations, B.7 and the cover letter.
+- "within the ±7% allowed" becomes "(±7% allowed)". 300 words by the count of the A&A class.
